@@ -2039,7 +2039,7 @@ wrappen, sonst keine Änderung:
       <ul class="ncss-nav-list">
         <li class="ncss-nav-item"><a href="/">Start</a></li>
         <li class="ncss-nav-item">
-          <details class="ncss-nav-dropdown">
+          <details class="ncss-nav-dropdown" name="ncss-nav">
             <summary>Produkte</summary>
             <ul class="ncss-nav-submenu">
               <li><a href="/produkte/a">Produkt A</a></li>
@@ -2162,7 +2162,7 @@ Markup (horizontal, Desktop+Mobile in einem):
     <ul class="ncss-nav-list">
       <li class="ncss-nav-item"><a href="/">Home</a></li>
       <li class="ncss-nav-item">
-        <details class="ncss-nav-dropdown">
+        <details class="ncss-nav-dropdown" name="ncss-nav">
           <summary>Produkte</summary>
           <ul class="ncss-nav-submenu">
             <li><a href="/produkte">Übersicht</a></li>

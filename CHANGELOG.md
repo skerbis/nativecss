@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## [Unreleased]
+
+### Behoben
+
+- **Nav: nur noch ein Untermenü offen.** Zwei geöffnete Dropdowns lagen übereinander. `js/nav.js` schließt beim Öffnen die anderen Dropdowns derselben Nav, ein Klick außerhalb schließt offene Dropdowns, Escape das innerste (Fokus zurück auf dessen `<summary>`). Empfohlenes Markup jetzt `<details class="ncss-nav-dropdown" name="ncss-nav">` – exklusiv auch ohne Skript.
+
 ## [1.4.0] - 2026-11-21
 
 ### Geändert (Verhalten)

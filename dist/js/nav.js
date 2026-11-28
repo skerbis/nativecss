@@ -21,6 +21,10 @@
  * 2. Schließt das offene Dropdown nach Klick auf einen Untermenü-Link (natives <details>
  *    bleibt sonst offen stehen) und das Off-Canvas-Panel nach Klick auf IRGENDEINen
  *    Nav-Link (sonst bleibt das Menü nach der Navigation sichtbar offen).
+ * 3. Immer nur EIN Untermenü offen: öffnet sich ein Dropdown, schließen die anderen derselben
+ *    Nav (wie <details name="…">, das ohne Skript dasselbe leistet - dieses Skript deckt
+ *    Browser ohne exklusive <details> und Markup ohne name ab). Klick außerhalb schließt
+ *    offene Dropdowns, Escape das innerste und gibt den Fokus an dessen <summary> zurück.
  */
 (function () {
   "use strict";
@@ -39,6 +43,46 @@
     var panel = link.closest(".ncss-nav-panel");
     if (panel && panel.open) {
       panel.close();
+    }
+  });
+
+  /* 3. Nur ein Untermenü offen. "toggle" bubbelt nicht - Capture-Phase am document. */
+  document.addEventListener("toggle", function (event) {
+    var opened = event.target;
+    if (!(opened instanceof HTMLDetailsElement) || !opened.open || !opened.classList.contains("ncss-nav-dropdown")) {
+      return;
+    }
+    var nav = opened.closest(".ncss-nav") || document;
+    nav.querySelectorAll(".ncss-nav-dropdown[open]").forEach(function (d) {
+      /* verschachtelte Dropdowns: das umgebende bleibt offen */
+      if (d !== opened && !d.contains(opened)) {
+        d.open = false;
+      }
+    });
+  }, true);
+
+  document.addEventListener("click", function (event) {
+    document.querySelectorAll(".ncss-nav-dropdown[open]").forEach(function (d) {
+      if (!d.contains(event.target)) {
+        d.open = false;
+      }
+    });
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") {
+      return;
+    }
+    var open = document.querySelectorAll(".ncss-nav-dropdown[open]");
+    if (!open.length) {
+      return;
+    }
+    /* das innerste (zuletzt im DOM) zuerst */
+    var d = open[open.length - 1];
+    d.open = false;
+    var summary = d.querySelector(":scope > summary");
+    if (summary && d.contains(document.activeElement)) {
+      summary.focus();
     }
   });
 
