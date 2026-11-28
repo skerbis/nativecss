@@ -1531,6 +1531,9 @@
  "ncss-invisible": [
   "helpers/visibility.css"
  ],
+ "ncss-justified": [
+  "helpers/layout.css"
+ ],
  "ncss-kbd": [
   "components/kbd.css"
  ],
@@ -2439,7 +2442,19 @@
  "ncss-slideshow": [
   "components/slideshow.css"
  ],
+ "ncss-slideshow--arrows": [
+  "components/slideshow.css",
+  "js/slideshow.js"
+ ],
  "ncss-slideshow--controls": [
+  "components/slideshow.css",
+  "js/slideshow.js"
+ ],
+ "ncss-slideshow--dots": [
+  "components/slideshow.css",
+  "js/slideshow.js"
+ ],
+ "ncss-slideshow--fade": [
   "components/slideshow.css",
   "js/slideshow.js"
  ],

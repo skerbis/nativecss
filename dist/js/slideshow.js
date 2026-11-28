@@ -20,7 +20,15 @@
  * (Richtungen mit weiterem Inhalt) - davon hängen die Randschatten ab, wo die rein
  * scroll-getriebene CSS-Variante nicht greift (Safari, reduzierte Bewegung).
  *
+ * Varianten (Klassen am Element, seit 1.5.0): .ncss-slideshow--arrows (nur Pfeile),
+ *   .ncss-slideshow--dots (nur Punkte), .ncss-slideshow--fade (Überblenden statt Schieben:
+ *   Pfeiltasten, Pos1/Ende und Wischen am Track wechseln; ohne Script normale Slideshow).
+ *   Beim Überblenden und mit loop baut das Script Pfeile (und beim Überblenden Punkte)
+ *   immer selbst - native Bedienelemente können weder umlaufen noch Überblenden steuern.
+ *
  * Attribute (am Element):
+ *   loop              endlos: nach dem letzten Element das erste (und umgekehrt), Pfeile
+ *                     nie deaktiviert (seit 1.5.0).
  *   autoplay[="ms"]   automatischer Wechsel, Standard AUS; Wert = Intervall (Default 6000).
  *                     Bringt immer einen Pause-Knopf mit (WCAG 2.2.2), hält bei Hover/
  *                     Fokus in der Slideshow an, startet bei reduzierter Bewegung
@@ -83,13 +91,19 @@
           track.id = "ncss-slideshow-" + (++uid);
         }
 
-        if (this.classList.contains("ncss-slideshow--controls")) {
-          if (!NATIVE_BUTTONS) {
+        this._fade = this.classList.contains("ncss-slideshow--fade");
+        this._loop = this.hasAttribute("loop");
+        this._current = 0;
+        var both = this.classList.contains("ncss-slideshow--controls");
+        var wantArrows = both || this.classList.contains("ncss-slideshow--arrows");
+        var wantDots = both || this.classList.contains("ncss-slideshow--dots");
+        if (wantArrows || wantDots) {
+          if (wantArrows && (!NATIVE_BUTTONS || this._fade || this._loop)) {
             this._prev = this._button("prev", "‹");
             this._next = this._button("next", "›");
             track.after(this._prev, this._next);
           }
-          if (!NATIVE_MARKERS) {
+          if (wantDots && (!NATIVE_MARKERS || this._fade)) {
             this._dots = document.createElement("div");
             this._dots.className = "ncss-slideshow-dots";
             this._dots.setAttribute("role", "group");
@@ -117,6 +131,9 @@
         };
         document.addEventListener("ncss-content-change", this._onContent);
 
+        if (this._fade) {
+          this._setupFade();
+        }
         if (this.hasAttribute("autoplay")) {
           this._setupAutoplay();
         }
@@ -129,6 +146,11 @@
         }
         if (this._ro) {
           this._ro.disconnect();
+        }
+        if (this._onFadeKey) {
+          this._track.removeEventListener("keydown", this._onFadeKey);
+          this._track.removeEventListener("pointerdown", this._onFadeDown);
+          this._track.removeEventListener("pointerup", this._onFadeUp);
         }
         this._stopTimer();
         document.removeEventListener("ncss-content-change", this._onContent);
@@ -159,6 +181,10 @@
       goTo(i) {
         var items = this._items();
         if (!items[i]) return;
+        if (this._fade) {
+          this._show(i);
+          return;
+        }
         this._scrollTo(this._offset(items[i]));
       }
 
@@ -221,6 +247,9 @@
       }
 
       _edges() {
+        if (this._fade) {
+          return { start: this._current <= 0, end: this._current >= this._items().length - 1 };
+        }
         var t = this._track;
         var pos = Math.abs(t.scrollLeft);
         var max = t.scrollWidth - t.clientWidth;
@@ -229,6 +258,13 @@
 
       _step(dir) {
         var items = this._items();
+        if (this._fade) {
+          var n = items.length;
+          var i = this._current + dir;
+          if (this._loop) i = (i + n) % n;
+          if (i >= 0 && i < n) this._show(i);
+          return;
+        }
         var target = null;
         for (var i = 0; i < items.length; i++) {
           var off = this._offset(items[i]);
@@ -240,11 +276,17 @@
             target = off;
           }
         }
-        if (target !== null) this._scrollTo(target);
+        if (target !== null) {
+          this._scrollTo(target);
+        } else if (this._loop && items.length > 1) {
+          // Am Ende vorwärts bzw. am Anfang rückwärts: zum anderen Ende (endlos).
+          this._scrollTo(this._offset(items[dir > 0 ? 0 : items.length - 1]));
+        }
       }
 
       _currentIndex(items) {
         if (!items.length) return -1;
+        if (this._fade) return Math.min(this._current, items.length - 1);
         var edges = this._edges();
         // Am Ende: das letzte Element - schmale Elemente (--peek) erreichen den Anfang des
         // Tracks nie, ihr Punkt soll trotzdem aktiv werden können.
@@ -275,8 +317,9 @@
         var items = this._items();
         var edges = this._edges();
         if (this._prev) {
-          this._prev.setAttribute("aria-disabled", edges.start ? "true" : "false");
-          this._next.setAttribute("aria-disabled", edges.end ? "true" : "false");
+          var many = items.length > 1;
+          this._prev.setAttribute("aria-disabled", (this._loop ? !many : edges.start) ? "true" : "false");
+          this._next.setAttribute("aria-disabled", (this._loop ? !many : edges.end) ? "true" : "false");
         }
         // Für .ncss-slideshow--shadow: in welche Richtung geht es weiter? (CSS blendet
         // danach die Randschatten ein - Fallback für Browser ohne funktionierende
@@ -327,6 +370,55 @@
         var b = event.target.closest(".ncss-slideshow-dot");
         if (!b) return;
         this.goTo(Array.prototype.indexOf.call(this._dots.children, b));
+      }
+
+      // --- Überblenden (.ncss-slideshow--fade) --------------------------------------------
+
+      _show(i) {
+        var items = this._items();
+        if (!items.length) return;
+        this._current = Math.max(0, Math.min(i, items.length - 1));
+        for (var j = 0; j < items.length; j++) {
+          items[j].toggleAttribute("data-ncss-current", j === this._current);
+        }
+        this._update();
+      }
+
+      _setupFade() {
+        var self = this;
+        // Tastatur am Track (er scrollt nicht mehr): Pfeile in Leserichtung, Pos1/Ende.
+        this._onFadeKey = function (event) {
+          var keys = { ArrowLeft: -1, ArrowRight: 1 };
+          var dir = keys[event.key];
+          if (dir) {
+            self._step(self._rtl() ? -dir : dir);
+          } else if (event.key === "Home") {
+            self._show(0);
+          } else if (event.key === "End") {
+            self._show(self._items().length - 1);
+          } else {
+            return;
+          }
+          event.preventDefault();
+        };
+        // Wischen: waagerecht mindestens 40px, deutlich mehr als senkrecht.
+        this._onFadeDown = function (event) {
+          self._swipe = { x: event.clientX, y: event.clientY };
+        };
+        this._onFadeUp = function (event) {
+          var s = self._swipe;
+          self._swipe = null;
+          if (!s) return;
+          var dx = event.clientX - s.x;
+          var dy = event.clientY - s.y;
+          if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+          var dir = dx < 0 ? 1 : -1;
+          self._step(self._rtl() ? -dir : dir);
+        };
+        this._track.addEventListener("keydown", this._onFadeKey);
+        this._track.addEventListener("pointerdown", this._onFadeDown);
+        this._track.addEventListener("pointerup", this._onFadeUp);
+        this._show(0);
       }
 
       // --- Autoplay (opt-in) -----------------------------------------------------------
@@ -398,7 +490,11 @@
         var self = this;
         this._timer = setInterval(function () {
           if (self._edges().end) {
-            self._scrollTo(-Math.abs(self._track.scrollLeft) - 1);
+            if (self._fade) {
+              self._show(0);
+            } else {
+              self._scrollTo(-Math.abs(self._track.scrollLeft) - 1);
+            }
           } else {
             self._step(1);
           }

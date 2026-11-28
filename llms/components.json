@@ -717,6 +717,12 @@
    "description": "<ncss-slideshow>: Pfeile, Punkte und optionales Autoplay für components/slideshow.css. Light-DOM-Custom-Element ohne Shadow Root - der Track bleibt ein ganz normaler Scroll-Snap-Container (Wischen, Trackpad, Tastatur wie bisher), das ...",
    "attributes": [
     {
+     "name": "loop",
+     "default": null,
+     "boolean": true,
+     "description": ""
+    },
+    {
      "name": "autoplay",
      "default": null,
      "boolean": false,
@@ -1048,6 +1054,14 @@
    ],
    "description": "opt-in Begleiter für components/count-up.css (<span class=\"ncss-count-up\" data-ncss-count-up style=\"--ncss-count-to: 40\">40</span>, oder data-ncss-count-up auf einem Vorfahren, z.B. <dl class=\"ncss-dl--stats\" data-ncss-count-up> - dann ...",
    "example": "(<span class=\"ncss-count-up\" data-ncss-count-up style=\"--ncss-count-to: 40\">40</span>,"
+  },
+  "data-ncss-current": {
+   "files": [
+    "components/slideshow.css",
+    "js/slideshow.js"
+   ],
+   "description": "<ncss-slideshow>: Pfeile, Punkte und optionales Autoplay für components/slideshow.css. Light-DOM-Custom-Element ohne Shadow Root - der Track bleibt ein ganz normaler Scroll-Snap-Container (Wischen, Trackpad, Tastatur wie bisher), das ...",
+   "internal": true
   },
   "data-ncss-direction": {
    "files": [
@@ -1981,6 +1995,7 @@
     "ncss-slideshow"
    ],
    "dataAttributes": [
+    "data-ncss-current",
     "data-ncss-overflow"
    ],
    "events": [

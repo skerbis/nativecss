@@ -6,7 +6,7 @@ Anleitung für Coding-Agents: `llms/GUIDE.md`.
 
 *English: generated header documentation of every file in `dist/` (comments are German).*
 
-Stand: 1009 Klassen, 25 Custom Elements, 60 data-ncss-Attribute, 231 Tokens.
+Stand: 1013 Klassen, 25 Custom Elements, 61 data-ncss-Attribute, 232 Tokens.
 
 ## Kern (dist/*.css)
 
@@ -294,7 +294,7 @@ Farbe der Maske ist egal, nur ihre Deckkraft zählt; '#' als %23 kodieren).
 
 ### `helpers/layout.css`
 
-Klassen (65): `.ncss-bento` `.ncss-bento--hero` `.ncss-bento--mosaic` `.ncss-bleed-center` `.ncss-bleed-end` `.ncss-bleed-half-end` `.ncss-bleed-half-start` `.ncss-bleed-start` `.ncss-cluster` `.ncss-col-span-2` `.ncss-col-span-3` `.ncss-container` `.ncss-container--narrow` `.ncss-divider` `.ncss-divider--vertical` `.ncss-flex` `.ncss-flex--between` `.ncss-flex--center` `.ncss-flex--column` `.ncss-flex--wrap` `.ncss-flex-1` `.ncss-flex-auto` `.ncss-flex-grid` `.ncss-flex-grid--center` `.ncss-full-bleed` `.ncss-gap-lg` `.ncss-gap-md` `.ncss-gap-sm` `.ncss-gap-xl` `.ncss-grid` `.ncss-grid--align-start` `.ncss-grid--card-row` `.ncss-grid--cols-2` `.ncss-grid--cols-3` `.ncss-grid--cols-4` `.ncss-grid--cols-6` `.ncss-masonry` `.ncss-mb-0` `.ncss-mb-lg` `.ncss-mb-md` `.ncss-mb-sm` `.ncss-mb-xl` `.ncss-page-shell` `.ncss-px-lg` `.ncss-px-md` `.ncss-px-sm` `.ncss-px-xl` `.ncss-py-lg` `.ncss-py-md` `.ncss-py-sm` `.ncss-py-xl` `.ncss-row-span-2` `.ncss-row-span-3` `.ncss-stack` `.ncss-stack--loose` `.ncss-stack--tight` `.ncss-stretch` `.ncss-transform-center` `.ncss-width-1-2` `.ncss-width-1-3` `.ncss-width-1-4` `.ncss-width-1-5` `.ncss-width-1-6` `.ncss-width-2-3` `.ncss-width-3-4`
+Klassen (66): `.ncss-bento` `.ncss-bento--hero` `.ncss-bento--mosaic` `.ncss-bleed-center` `.ncss-bleed-end` `.ncss-bleed-half-end` `.ncss-bleed-half-start` `.ncss-bleed-start` `.ncss-cluster` `.ncss-col-span-2` `.ncss-col-span-3` `.ncss-container` `.ncss-container--narrow` `.ncss-divider` `.ncss-divider--vertical` `.ncss-flex` `.ncss-flex--between` `.ncss-flex--center` `.ncss-flex--column` `.ncss-flex--wrap` `.ncss-flex-1` `.ncss-flex-auto` `.ncss-flex-grid` `.ncss-flex-grid--center` `.ncss-full-bleed` `.ncss-gap-lg` `.ncss-gap-md` `.ncss-gap-sm` `.ncss-gap-xl` `.ncss-grid` `.ncss-grid--align-start` `.ncss-grid--card-row` `.ncss-grid--cols-2` `.ncss-grid--cols-3` `.ncss-grid--cols-4` `.ncss-grid--cols-6` `.ncss-justified` `.ncss-masonry` `.ncss-mb-0` `.ncss-mb-lg` `.ncss-mb-md` `.ncss-mb-sm` `.ncss-mb-xl` `.ncss-page-shell` `.ncss-px-lg` `.ncss-px-md` `.ncss-px-sm` `.ncss-px-xl` `.ncss-py-lg` `.ncss-py-md` `.ncss-py-sm` `.ncss-py-xl` `.ncss-row-span-2` `.ncss-row-span-3` `.ncss-stack` `.ncss-stack--loose` `.ncss-stack--tight` `.ncss-stretch` `.ncss-transform-center` `.ncss-width-1-2` `.ncss-width-1-3` `.ncss-width-1-4` `.ncss-width-1-5` `.ncss-width-1-6` `.ncss-width-2-3` `.ncss-width-3-4`
 
 ```text
 ncss - Layout-Helper (Layer "helpers"): Grid/Flex/Container. Standardweg ist
@@ -2039,7 +2039,7 @@ wrappen, sonst keine Änderung:
       <ul class="ncss-nav-list">
         <li class="ncss-nav-item"><a href="/">Start</a></li>
         <li class="ncss-nav-item">
-          <details class="ncss-nav-dropdown" name="ncss-nav">
+          <details class="ncss-nav-dropdown">
             <summary>Produkte</summary>
             <ul class="ncss-nav-submenu">
               <li><a href="/produkte/a">Produkt A</a></li>
@@ -2964,7 +2964,7 @@ zufällig eine der ersten beiden ebenfalls unterstützen könnten.
 
 ### `components/slideshow.css`
 
-Klassen (13): `.ncss-slideshow` `.ncss-slideshow--controls` `.ncss-slideshow--shadow` `.ncss-slideshow-button` `.ncss-slideshow-button--next` `.ncss-slideshow-button--prev` `.ncss-slideshow-dot` `.ncss-slideshow-dots` `.ncss-slideshow-item` `.ncss-slideshow-item--peek` `.ncss-slideshow-toggle` `.ncss-slideshow-track` `.ncss-slideshow-track--no-scrollbar`
+Klassen (16): `.ncss-slideshow` `.ncss-slideshow--arrows` `.ncss-slideshow--controls` `.ncss-slideshow--dots` `.ncss-slideshow--fade` `.ncss-slideshow--shadow` `.ncss-slideshow-button` `.ncss-slideshow-button--next` `.ncss-slideshow-button--prev` `.ncss-slideshow-dot` `.ncss-slideshow-dots` `.ncss-slideshow-item` `.ncss-slideshow-item--peek` `.ncss-slideshow-toggle` `.ncss-slideshow-track` `.ncss-slideshow-track--no-scrollbar`
 
 ```text
 ncss - Slideshow-Komponente (Layer "components"). Basis ohne JS, ohne Framework.
@@ -3008,6 +3008,19 @@ Mit Steuerung (Wrapper als Custom Element, damit der Fallback greift):
 
 Beschriftungen: Deutsch/Englisch nach lang-Attribut, am Track per data-label-prev /
 data-label-next überschreibbar (gilt für native UND Script-Buttons).
+
+Seit 1.5.0 (alle am <ncss-slideshow>, alle opt-in):
+  .ncss-slideshow--arrows   nur Pfeile (ohne Punkte); .ncss-slideshow--controls = beide
+  .ncss-slideshow--dots     nur Punkte (ohne Pfeile)
+  .ncss-slideshow--fade     Überblenden statt Schieben: die Elemente liegen übereinander,
+                            das Script blendet das aktuelle ein (Pfeiltasten, Pos1/Ende und
+                            Wischen am Track). Ohne Script bleibt es die normale
+                            Scroll-Slideshow. Dauer: --ncss-slideshow-fade-duration.
+  loop                      Endlos: nach dem letzten Element folgt das erste (Pfeile sind
+                            nie deaktiviert). Pfeile kommen dann immer aus dem Script -
+                            die nativen ::scroll-button() können nicht umlaufen.
+Beim Überblenden kommen Pfeile und Punkte immer aus dem Script (es scrollt nichts mehr,
+native Bedienelemente hätten nichts zu steuern).
 ```
 
 ### `components/sortable.css`
@@ -5025,6 +5038,10 @@ Zeile oder Menü-Schaltfläche per Container Query (Schwelle aus data-ncss-nav-f
 2. Schließt das offene Dropdown nach Klick auf einen Untermenü-Link (natives <details>
    bleibt sonst offen stehen) und das Off-Canvas-Panel nach Klick auf IRGENDEINen
    Nav-Link (sonst bleibt das Menü nach der Navigation sichtbar offen).
+3. Immer nur EIN Untermenü offen: öffnet sich ein Dropdown, schließen die anderen derselben
+   Nav (wie <details name="…">, das ohne Skript dasselbe leistet - dieses Skript deckt
+   Browser ohne exklusive <details> und Markup ohne name ab). Klick außerhalb schließt
+   offene Dropdowns, Escape das innerste und gibt den Fokus an dessen <summary> zurück.
 ```
 
 ### `js/ncss-container.js`
@@ -5474,9 +5491,9 @@ Einbindung: <script src="ncss/js/scrolly.js" defer></script>
 
 Elemente: `<ncss-slideshow>`
 
-Attribute: `autoplay`
+Attribute: `loop`, `autoplay`
 
-data-Attribute: `data-ncss-overflow`
+data-Attribute: `data-ncss-current`, `data-ncss-overflow`
 
 Events: `ncss-slideshow-change`, `ncss-slideshow-pause`, `ncss-slideshow-play`
 
@@ -5504,7 +5521,15 @@ Mit .ncss-slideshow--shadow setzt das Script zusätzlich data-ncss-overflow="sta
 (Richtungen mit weiterem Inhalt) - davon hängen die Randschatten ab, wo die rein
 scroll-getriebene CSS-Variante nicht greift (Safari, reduzierte Bewegung).
 
+Varianten (Klassen am Element, seit 1.5.0): .ncss-slideshow--arrows (nur Pfeile),
+  .ncss-slideshow--dots (nur Punkte), .ncss-slideshow--fade (Überblenden statt Schieben:
+  Pfeiltasten, Pos1/Ende und Wischen am Track wechseln; ohne Script normale Slideshow).
+  Beim Überblenden und mit loop baut das Script Pfeile (und beim Überblenden Punkte)
+  immer selbst - native Bedienelemente können weder umlaufen noch Überblenden steuern.
+
 Attribute (am Element):
+  loop              endlos: nach dem letzten Element das erste (und umgekehrt), Pfeile
+                    nie deaktiviert (seit 1.5.0).
   autoplay[="ms"]   automatischer Wechsel, Standard AUS; Wert = Intervall (Default 6000).
                     Bringt immer einen Pause-Knopf mit (WCAG 2.2.2), hält bei Hover/
                     Fokus in der Slideshow an, startet bei reduzierter Bewegung

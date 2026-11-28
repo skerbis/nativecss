@@ -436,6 +436,44 @@
   }
 }
 
+/* --- Bündige Zeilen (.ncss-justified) ---------------------------------------------------
+   Bilder in Zeilen gleicher Höhe, jede Zeile füllt die volle Breite (wie Foto-Dienste) -
+   ohne JS, nur flex-grow nach Seitenverhältnis. Jedes Kind nennt sein Seitenverhältnis
+   (Breite / Höhe) in --ncss-ar, z. B. style="--ncss-ar: 1.5" oder über eine eigene Klasse
+   (Seiten mit CSP ohne style-Attribute). Ohne Angabe gilt 1.5. Zielhöhe einer Zeile:
+   --ncss-justified-row (Token, Standard fließend 8-16rem). Die letzte Zeile wird nicht
+   gestreckt (Platzhalter ::after). Das Bild im Kind bekommt das Seitenverhältnis und füllt
+   seine Fläche (object-fit: cover) - beschnitten wird höchstens um das Strecken der Zeile.
+   Bildunterschriften unter dem Bild bleiben möglich (das Seitenverhältnis sitzt am Bild,
+   nicht am Kind). Reihenfolge = Lesereihenfolge (anders als beim Masonry-Fallback).
+   <ul class="ncss-justified" role="list">
+     <li style="--ncss-ar: 1.78"><a href="gross.jpg"><img src="klein.jpg" alt="…"></a></li>
+   </ul> */
+.ncss-justified {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ncss-grid-gap, var(--ncss-space-md));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.ncss-justified::after {
+  content: "";
+  flex-grow: 999;
+}
+.ncss-justified > * {
+  flex: var(--ncss-ar, 1.5) 1 calc(var(--ncss-ar, 1.5) * var(--ncss-justified-row));
+  min-width: 0;
+  margin: 0;
+}
+.ncss-justified > * img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: var(--ncss-ar, 1.5);
+  object-fit: cover;
+}
+
 /* --- Flex-Helfer ------------------------------------------------------------------------ */
 .ncss-flex { display: flex; gap: var(--ncss-space-sm); }
 .ncss-flex--wrap { flex-wrap: wrap; }

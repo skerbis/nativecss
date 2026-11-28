@@ -155,6 +155,7 @@
   --ncss-grid-min-default: 14rem;
   --ncss-card-media-width-horizontal: 40%;
   --ncss-masonry-column-min: 16rem;
+  --ncss-justified-row: clamp(8rem, 3rem + 16vw, 16rem);
   --ncss-border-width: 1px;
   --ncss-textarea-min-height: 6rem;
   --ncss-choice-size: 1.1em;
