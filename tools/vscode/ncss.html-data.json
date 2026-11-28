@@ -470,6 +470,10 @@
    },
    "attributes": [
     {
+     "name": "loop",
+     "valueSet": "v"
+    },
+    {
      "name": "autoplay"
     }
    ],
@@ -673,6 +677,13 @@
    "description": {
     "kind": "markdown",
     "value": "opt-in Begleiter für components/count-up.css (<span class=\"ncss-count-up\" data-ncss-count-up style=\"--ncss-count-to: 40\">40</span>, oder data-ncss-count-up auf einem Vorfahren, z.B. <dl class=\"ncss-dl--stats\" data-ncss-count-up> - dann ...\n\n```html\n(<span class=\"ncss-count-up\" data-ncss-count-up style=\"--ncss-count-to: 40\">40</span>,\n```\n\nQuelle: `js/count-up.js`"
+   }
+  },
+  {
+   "name": "data-ncss-current",
+   "description": {
+    "kind": "markdown",
+    "value": "(intern, vom Script gesetzt) <ncss-slideshow>: Pfeile, Punkte und optionales Autoplay für components/slideshow.css. Light-DOM-Custom-Element ohne Shadow Root - der Track bleibt ein ganz normaler Scroll-Snap-Container (Wischen, Trackpad, Tastatur wie bisher), das ...\n\nQuelle: `components/slideshow.css`, `js/slideshow.js`"
    }
   },
   {

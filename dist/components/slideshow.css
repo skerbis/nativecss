@@ -40,6 +40,19 @@
  *
  * Beschriftungen: Deutsch/Englisch nach lang-Attribut, am Track per data-label-prev /
  * data-label-next überschreibbar (gilt für native UND Script-Buttons).
+ *
+ * Seit 1.5.0 (alle am <ncss-slideshow>, alle opt-in):
+ *   .ncss-slideshow--arrows   nur Pfeile (ohne Punkte); .ncss-slideshow--controls = beide
+ *   .ncss-slideshow--dots     nur Punkte (ohne Pfeile)
+ *   .ncss-slideshow--fade     Überblenden statt Schieben: die Elemente liegen übereinander,
+ *                             das Script blendet das aktuelle ein (Pfeiltasten, Pos1/Ende und
+ *                             Wischen am Track). Ohne Script bleibt es die normale
+ *                             Scroll-Slideshow. Dauer: --ncss-slideshow-fade-duration.
+ *   loop                      Endlos: nach dem letzten Element folgt das erste (Pfeile sind
+ *                             nie deaktiviert). Pfeile kommen dann immer aus dem Script -
+ *                             die nativen ::scroll-button() können nicht umlaufen.
+ * Beim Überblenden kommen Pfeile und Punkte immer aus dem Script (es scrollt nichts mehr,
+ * native Bedienelemente hätten nichts zu steuern).
  */
 
 @layer components {
@@ -122,12 +135,15 @@ ncss-slideshow {
   display: block;
 }
 .ncss-slideshow--controls,
+.ncss-slideshow--arrows,
+.ncss-slideshow--dots,
+.ncss-slideshow--fade,
 .ncss-slideshow--shadow {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
-:is(.ncss-slideshow--controls, .ncss-slideshow--shadow) > .ncss-slideshow-track {
+:is(.ncss-slideshow--controls, .ncss-slideshow--arrows, .ncss-slideshow--dots, .ncss-slideshow--fade, .ncss-slideshow--shadow) > .ncss-slideshow-track {
   grid-area: 1 / 1;
 }
 
@@ -243,7 +259,7 @@ ncss-slideshow {
 @supports selector(::scroll-marker) {
   /* justify-self: stretch statt center: Chromium 153 rechnet die Gruppe als Grid-Item
      sonst auf 0 Breite herunter (Punkte quetschten sich auf 0, per Box-Messung gefunden). */
-  .ncss-slideshow--controls > .ncss-slideshow-track::scroll-marker-group {
+  :is(.ncss-slideshow--controls, .ncss-slideshow--dots) > .ncss-slideshow-track::scroll-marker-group {
     grid-area: 2 / 1;
     justify-self: stretch;
     /* Feste Höhe: als Grid-Item meldete die Gruppe in Chromium 153 Höhe 0 (die Punkte
@@ -252,7 +268,7 @@ ncss-slideshow {
     gap: 0;
     margin-block-start: var(--ncss-space-2xs);
   }
-  .ncss-slideshow--controls > .ncss-slideshow-track > .ncss-slideshow-item::scroll-marker {
+  :is(.ncss-slideshow--controls, .ncss-slideshow--dots) > .ncss-slideshow-track > .ncss-slideshow-item::scroll-marker {
     flex: none;
     box-sizing: border-box;
     width: 1.5rem;
@@ -262,11 +278,11 @@ ncss-slideshow {
     background-color: var(--ncss-color-text-muted);
     cursor: pointer;
   }
-  .ncss-slideshow--controls > .ncss-slideshow-track > .ncss-slideshow-item::scroll-marker:target-current {
+  :is(.ncss-slideshow--controls, .ncss-slideshow--dots) > .ncss-slideshow-track > .ncss-slideshow-item::scroll-marker:target-current {
     background-color: var(--ncss-color-brand);
     border-width: 0.3125rem;
   }
-  .ncss-slideshow--controls > .ncss-slideshow-track > .ncss-slideshow-item::scroll-marker:focus-visible {
+  :is(.ncss-slideshow--controls, .ncss-slideshow--dots) > .ncss-slideshow-track > .ncss-slideshow-item::scroll-marker:focus-visible {
     outline: var(--ncss-focus-ring-width, 2px) solid var(--ncss-color-focus-ring);
     outline-offset: 0;
   }
@@ -276,8 +292,8 @@ ncss-slideshow {
    :disabled am Anfang/Ende selbst. Beschriftung nach Sprache, per data-label-prev/-next
    am Track überschreibbar (attr() im Alternativtext von content). */
 @supports selector(::scroll-button(*)) {
-  .ncss-slideshow--controls > .ncss-slideshow-track::scroll-button(inline-start),
-  .ncss-slideshow--controls > .ncss-slideshow-track::scroll-button(inline-end) {
+  :is(.ncss-slideshow--controls, .ncss-slideshow--arrows) > .ncss-slideshow-track::scroll-button(inline-start),
+  :is(.ncss-slideshow--controls, .ncss-slideshow--arrows) > .ncss-slideshow-track::scroll-button(inline-end) {
     grid-area: 1 / 1;
     align-self: center;
     z-index: 2;
@@ -296,35 +312,76 @@ ncss-slideshow {
     line-height: 1;
     cursor: pointer;
   }
-  .ncss-slideshow--controls > .ncss-slideshow-track::scroll-button(inline-start) {
+  :is(.ncss-slideshow--controls, .ncss-slideshow--arrows) > .ncss-slideshow-track::scroll-button(inline-start) {
     justify-self: start;
     content: "‹" / "Vorheriges Element";
   }
-  .ncss-slideshow--controls > .ncss-slideshow-track::scroll-button(inline-end) {
+  :is(.ncss-slideshow--controls, .ncss-slideshow--arrows) > .ncss-slideshow-track::scroll-button(inline-end) {
     justify-self: end;
     content: "›" / "Nächstes Element";
   }
-  .ncss-slideshow--controls > .ncss-slideshow-track:lang(en)::scroll-button(inline-start) {
+  :is(.ncss-slideshow--controls, .ncss-slideshow--arrows) > .ncss-slideshow-track:lang(en)::scroll-button(inline-start) {
     content: "‹" / "Previous item";
   }
-  .ncss-slideshow--controls > .ncss-slideshow-track:lang(en)::scroll-button(inline-end) {
+  :is(.ncss-slideshow--controls, .ncss-slideshow--arrows) > .ncss-slideshow-track:lang(en)::scroll-button(inline-end) {
     content: "›" / "Next item";
   }
-  .ncss-slideshow--controls > .ncss-slideshow-track[data-label-prev]::scroll-button(inline-start) {
+  :is(.ncss-slideshow--controls, .ncss-slideshow--arrows) > .ncss-slideshow-track[data-label-prev]::scroll-button(inline-start) {
     content: "‹" / attr(data-label-prev);
   }
-  .ncss-slideshow--controls > .ncss-slideshow-track[data-label-next]::scroll-button(inline-end) {
+  :is(.ncss-slideshow--controls, .ncss-slideshow--arrows) > .ncss-slideshow-track[data-label-next]::scroll-button(inline-end) {
     content: "›" / attr(data-label-next);
   }
-  .ncss-slideshow--controls > .ncss-slideshow-track::scroll-button(inline-start):disabled,
-  .ncss-slideshow--controls > .ncss-slideshow-track::scroll-button(inline-end):disabled {
+  :is(.ncss-slideshow--controls, .ncss-slideshow--arrows) > .ncss-slideshow-track::scroll-button(inline-start):disabled,
+  :is(.ncss-slideshow--controls, .ncss-slideshow--arrows) > .ncss-slideshow-track::scroll-button(inline-end):disabled {
     opacity: 0.4;
     cursor: default;
   }
-  .ncss-slideshow--controls > .ncss-slideshow-track::scroll-button(inline-start):focus-visible,
-  .ncss-slideshow--controls > .ncss-slideshow-track::scroll-button(inline-end):focus-visible {
+  :is(.ncss-slideshow--controls, .ncss-slideshow--arrows) > .ncss-slideshow-track::scroll-button(inline-start):focus-visible,
+  :is(.ncss-slideshow--controls, .ncss-slideshow--arrows) > .ncss-slideshow-track::scroll-button(inline-end):focus-visible {
     outline: var(--ncss-focus-ring-width, 2px) solid var(--ncss-color-focus-ring);
     outline-offset: 2px;
+  }
+}
+
+/* Nur Pfeile: auch die einfachen nativen Punkte aller Slideshows (oben) entfallen. */
+@supports selector(::scroll-marker) {
+  .ncss-slideshow--arrows > .ncss-slideshow-track {
+    scroll-marker-group: none;
+  }
+}
+
+/* --- Überblenden (.ncss-slideshow--fade) und Endlos (loop), beide nur mit Script ---------
+   :defined - ohne js/slideshow.js bleibt alles die normale Scroll-Slideshow. Die Elemente
+   liegen in derselben Grid-Zelle übereinander, das Script setzt data-ncss-current am
+   aktuellen. visibility (verzögert) nimmt die anderen aus Tab-Reihenfolge und
+   Accessibility-Tree, erst nachdem sie ausgeblendet sind. Bei reduzierter Bewegung
+   dämpft reset.css die Übergänge (Wechsel ohne Blende). */
+ncss-slideshow.ncss-slideshow--fade:defined > .ncss-slideshow-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  scroll-snap-type: none;
+  scroll-marker-group: none;
+}
+ncss-slideshow.ncss-slideshow--fade:defined > .ncss-slideshow-track > .ncss-slideshow-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--ncss-slideshow-fade-duration, var(--ncss-motion-duration-slow)) var(--ncss-motion-easing),
+    visibility 0s linear var(--ncss-slideshow-fade-duration, var(--ncss-motion-duration-slow));
+}
+ncss-slideshow.ncss-slideshow--fade:defined > .ncss-slideshow-track > .ncss-slideshow-item[data-ncss-current] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--ncss-slideshow-fade-duration, var(--ncss-motion-duration-slow)) var(--ncss-motion-easing);
+}
+/* Native Pfeile können nicht umlaufen und beim Überblenden scrollt nichts: das Script
+   baut eigene Knöpfe, die nativen entfallen. */
+@supports selector(::scroll-button(*)) {
+  ncss-slideshow:is([loop], .ncss-slideshow--fade):defined > .ncss-slideshow-track::scroll-button(*) {
+    content: none;
   }
 }
 
@@ -344,11 +401,11 @@ ncss-slideshow {
 }
 @supports selector(::scroll-marker) {
   @media (forced-colors: active) {
-    .ncss-slideshow--controls > .ncss-slideshow-track > .ncss-slideshow-item::scroll-marker {
+    :is(.ncss-slideshow--controls, .ncss-slideshow--dots) > .ncss-slideshow-track > .ncss-slideshow-item::scroll-marker {
       forced-color-adjust: none;
       background-color: CanvasText;
     }
-    .ncss-slideshow--controls > .ncss-slideshow-track > .ncss-slideshow-item::scroll-marker:target-current {
+    :is(.ncss-slideshow--controls, .ncss-slideshow--dots) > .ncss-slideshow-track > .ncss-slideshow-item::scroll-marker:target-current {
       background-color: Highlight;
     }
   }

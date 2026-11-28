@@ -58,6 +58,14 @@
    "syntax": "*"
   },
   {
+   "name": "--ncss-ar",
+   "description": {
+    "kind": "markdown",
+    "value": "NativeCSS-Token / Parameter.\n\n```css\n--ncss-ar: 1.5 (Fallback in var());\n```\nQuelle: `helpers/layout.css`"
+   },
+   "syntax": "*"
+  },
+  {
    "name": "--ncss-aspect-portrait",
    "description": {
     "kind": "markdown",
@@ -1346,6 +1354,14 @@
    "syntax": "*"
   },
   {
+   "name": "--ncss-justified-row",
+   "description": {
+    "kind": "markdown",
+    "value": "NativeCSS-Token / Parameter.\n\n```css\n--ncss-justified-row: clamp(8rem, 3rem + 16vw, 16rem);\n```\nQuelle: `tokens.css`"
+   },
+   "syntax": "*"
+  },
+  {
    "name": "--ncss-leaders-color",
    "description": {
     "kind": "markdown",
@@ -2046,6 +2062,14 @@
    "description": {
     "kind": "markdown",
     "value": "NativeCSS-Token / Parameter.\n\n```css\n--ncss-shadow-sm: 0 1px 2px rgb(0 0 0 / 8%);\n```\nQuelle: `tokens.css`"
+   },
+   "syntax": "*"
+  },
+  {
+   "name": "--ncss-slideshow-fade-duration",
+   "description": {
+    "kind": "markdown",
+    "value": "NativeCSS-Token / Parameter.\n\n```css\n--ncss-slideshow-fade-duration: var(--ncss-motion-duration-slow) (Fallback in var());\n```\nQuelle: `components/slideshow.css`"
    },
    "syntax": "*"
   },

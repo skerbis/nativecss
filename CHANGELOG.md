@@ -4,6 +4,13 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-11-28
+
+### Neu
+
+- **Slideshow: Überblenden, endlos, Pfeile oder Punkte einzeln.** `.ncss-slideshow--fade` blendet die Elemente übereinander statt zu schieben (Pfeiltasten, Pos1/Ende und Wischen am Track; ohne Skript die normale Scroll-Slideshow; Dauer `--ncss-slideshow-fade-duration`). Attribut `loop`: nach dem letzten Element das erste, Pfeile nie deaktiviert. `.ncss-slideshow--arrows` (nur Pfeile) und `.ncss-slideshow--dots` (nur Punkte) neben `.ncss-slideshow--controls` (beide). Beim Überblenden und mit `loop` baut `js/slideshow.js` die Pfeile selbst, weil native `::scroll-button()` weder umlaufen noch Überblenden steuern können.
+- **Bündige Bildzeilen: `.ncss-justified`** (helpers/layout.css). Zeilen gleicher Höhe, jede füllt die Breite, Reihenfolge bleibt Lesereihenfolge; Seitenverhältnis je Kind in `--ncss-ar`, Zielhöhe über das neue Token `--ncss-justified-row`. Ohne JavaScript.
+
 ### Behoben
 
 - **Nav: nur noch ein Untermenü offen.** Zwei geöffnete Dropdowns lagen übereinander. `js/nav.js` schließt beim Öffnen die anderen Dropdowns derselben Nav, ein Klick außerhalb schließt offene Dropdowns, Escape das innerste (Fokus zurück auf dessen `<summary>`). Empfohlenes Markup jetzt `<details class="ncss-nav-dropdown" name="ncss-nav">` – exklusiv auch ohne Skript.
