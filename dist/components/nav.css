@@ -28,7 +28,7 @@
  *     <ul class="ncss-nav-list">
  *       <li class="ncss-nav-item"><a href="/">Home</a></li>
  *       <li class="ncss-nav-item">
- *         <details class="ncss-nav-dropdown">
+ *         <details class="ncss-nav-dropdown" name="ncss-nav">
  *           <summary>Produkte</summary>
  *           <ul class="ncss-nav-submenu">
  *             <li><a href="/produkte">Übersicht</a></li>
