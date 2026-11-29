@@ -804,6 +804,12 @@ ncss-video-player.is-error .ncss-video-player-bar {
   display: none;
 }
 
+/* Rückfall auf die native Steuerung (Quelle scheiterte nach dem Start): eigene Ebenen weg */
+ncss-video-player.is-native :is(.ncss-video-player-bar, .ncss-video-player-btn--big, .ncss-video-player-error,
+  .ncss-video-player-cues, .ncss-video-player-spinner, .ncss-video-player-flash, .ncss-video-player-tip) {
+  display: none;
+}
+
 /* --- Karte: Bühne + Spalte mit Kapiteln/Playlist (wie die Audio-Karte) ------------- */
 ncss-video-player[layout="card"] {
   /* Breakpoint-frei statt Container Query (ein Element kann seine EIGENE Breite nicht

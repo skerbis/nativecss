@@ -4,6 +4,12 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+### Behoben
+
+- **Videoplayer auf dem iPhone mit Untertiteln.** iOS 18 lässt ein `<video>` mit `<track>`-Kindern beim Abspielen scheitern (`MEDIA_ERR_SRC_NOT_SUPPORTED`), obwohl Video, WebVTT und MIME-Typen stimmen – bekannt aus [videojs/video.js#9648](https://github.com/videojs/video.js/issues/9648). Der Player (Video und Audio, gemeinsamer Kern `media-core.js`) übernimmt deshalb jede `<track>`: gleiche Spur per `addTextTrack()`, WebVTT per `fetch` geladen und als `VTTCue` gesetzt, das Element entfernt. Untertitel-Menü, Standardsprache (`default`), Kapitel, Playlist und natives iOS-Vollbild funktionieren wie bisher; ohne JavaScript bleibt das `<track>` stehen. Neues Ereignis `ncss-trackload` am Medium.
+- **Quellauswahl nach dem Umhängen.** Nach dem Einhängen des `<video>` in die Bühne startet `load()` die Quellauswahl neu, wenn sie leer ist (bei `preload="none"` ohne Download). `NETWORK_NO_SOURCE` allein gilt beim Start nicht mehr als Fehler.
+- **Rückfall auf die native Steuerung.** Scheitert die Quelle nach dem ersten Abspielen trotzdem, übernimmt die Steuerung des Browsers (`.is-native`, Hinweis mit MediaError-Code in der Konsole) statt einer Fehlermeldung über dem Bild.
+
 ## [1.5.1] - 2026-11-29
 
 ### Behoben

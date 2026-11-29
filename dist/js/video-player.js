@@ -125,6 +125,12 @@
     const stage = make("div", P + "stage");
     media.before(stage);
     stage.append(media, cues, spinner, big, error, flash);
+    // iOS-Safari: Das Umhängen des <video> bricht die Quellauswahl ab – das Element bleibt auf
+    // NETWORK_NO_SOURCE und meldet beim ersten Abspielen einen Fehler. load() startet die Auswahl
+    // neu (lädt bei preload="none" nichts herunter). Nur ohne laufende Wiedergabe.
+    if ((media.networkState === 0 || media.networkState === 3) && media.paused && media.querySelector("source")) {
+      media.load();
+    }
 
     /* --- Gepufferte Bereiche in der Spur ----------------------------------------- */
     const buffered = make("div", P + "buffered");
@@ -247,19 +253,38 @@
       error.hidden = false;
       setWaiting(false);
     }
+    // Rückfall: Scheitert die Quelle nach dem Start (z. B. eine Eigenheit von iOS), übernimmt die
+    // native Steuerung des Browsers – sie spielt, was der Browser selbst abspielen kann.
+    function goNative() {
+      if (box.classList.contains("is-native")) {
+        return;
+      }
+      const code = media.error ? media.error.code : 0;
+      console.warn("[ncss-video-player] Quelle nicht abspielbar (MediaError " + code + ") – native Steuerung", media.currentSrc || "");
+      box.classList.add("is-native");
+      box.classList.remove("is-error", "is-waiting", "is-idle");
+      error.hidden = true;
+      media.controls = true;
+      if (active) {
+        active.mode = "showing";
+      }
+    }
+    let attempted = false;
     const sources = () => media.querySelectorAll("source");
     on(media, "timeupdate durationchange loadedmetadata", syncTime);
     on(media, "waiting seeking", () => setWaiting(true));
     on(media, "playing canplay seeked pause error", () => setWaiting(false));
-    on(media, "error", showError);
+    const failed = () => (attempted ? goNative() : showError());
+    on(media, "error", failed);
     // Ein <source>-Fehler bubbelt nicht - Capture-Phase, nur der LETZTE <source>
     // bedeutet "nichts abspielbar".
     media.addEventListener("error", (event) => {
       const s = sources();
       if (s.length && event.target === s[s.length - 1]) {
-        showError();
+        failed();
       }
     }, true);
+    on(media, "play", () => { attempted = true; });
     on(media, "loadstart", () => {
       box.classList.remove("is-error");
       error.hidden = true;
@@ -271,6 +296,9 @@
     });
     let touchWake = false;
     on(media, "click", () => {
+      if (box.classList.contains("is-native")) {
+        return;
+      }
       if (touchWake) {
         // erster Tipp auf ein ausgeblendetes Touch-Bild holt nur die Leiste zurück
         touchWake = false;
@@ -281,7 +309,11 @@
       box.focus({ preventScroll: true });
     });
     on(media, "dblclick", fullscreen);
-    if (media.error || (media.networkState === 3 && sources().length)) {
+    // Fehler, der schon vor diesem Skript passiert ist: media.error – oder keine <source> hat einen abspielbaren Typ.
+    // networkState 3 (NETWORK_NO_SOURCE) allein reicht NICHT: iOS-Safari lädt bei preload="none" vor dem ersten Tippen
+    // nichts und meldet so lange NETWORK_NO_SOURCE – das Video wäre fälschlich „nicht ladbar“.
+    const playable = [...sources()].some((s) => !s.type || "" !== media.canPlayType(s.type));
+    if (media.error || (media.networkState === 3 && sources().length && !playable)) {
       showError();
     }
 
@@ -320,7 +352,7 @@
     let active = null;
     let lastLang = null;
     let captionsReady = false;
-    const textTracks = () => Array.from(media.textTracks).filter(isCaption);
+    const textTracks = () => Array.from(media.textTracks).filter((tr) => isCaption(tr) && !tr._ncssGone);
     function renderCues() {
       cues.replaceChildren();
       Array.from((active && active.activeCues) || []).forEach((cue) => {
@@ -364,8 +396,8 @@
         return;
       }
       captionsReady = true;
-      const defEl = $$(media, "track").find((tr) => tr.default && isCaption(tr));
-      const def = box.getAttribute("captions") || (defEl ? defEl.srclang : null);
+      const defEl = $$(media, "track").find((tr) => tr.default && isCaption(tr)) || tracks.find((tr) => tr._ncssDefault);
+      const def = box.getAttribute("captions") || (defEl ? defEl.srclang || defEl.language : null);
       lastLang = def || tracks[0].language;
       setCaptions(def, false);
       renderMenu();
