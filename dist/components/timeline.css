@@ -189,6 +189,12 @@
     grid-column: 1;
     text-align: end;
   }
+  /* Listen im rechtsbündigen Eintrag: Aufzählungspunkte stehen sonst außen links, der Text
+     rechts. Mit "inside" wandern Punkt bzw. Nummer mit dem Text an den rechten Rand. */
+  .ncss-timeline--alternate > .ncss-timeline-item:nth-child(odd) > .ncss-timeline-content :is(ul, ol) {
+    list-style-position: inside;
+    padding-inline-start: 0;
+  }
   .ncss-timeline--alternate > .ncss-timeline-item:nth-child(even) > .ncss-timeline-content {
     grid-column: 3;
   }
