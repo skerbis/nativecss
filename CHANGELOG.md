@@ -4,6 +4,11 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+### Behoben
+
+- **Videoplayer auf dem iPhone.** Der Player hängt das `<video>` beim Start in seine Bühne um. iOS-Safari bricht dabei die Quellauswahl ab: Das Element blieb auf `NETWORK_NO_SOURCE`, beim Antippen kam „Dieses Video konnte nicht geladen werden“, Vollbild ging nicht. Nach dem Umhängen startet `load()` die Auswahl neu (lädt bei `preload="none"` nichts herunter). `NETWORK_NO_SOURCE` allein gilt beim Start nicht mehr als Fehler, nur wenn keine Quelle einen abspielbaren Typ hat.
+- **Rückfall auf die native Steuerung.** Scheitert die Quelle nach dem ersten Abspielen trotzdem, übernimmt die Steuerung des Browsers (`.is-native`, Hinweis mit MediaError-Code in der Konsole) statt einer Fehlermeldung über dem Bild.
+
 ## [1.5.1] - 2026-11-29
 
 ### Behoben

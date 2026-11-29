@@ -545,7 +545,7 @@
     on(box, "keydown", (event) => {
       const target = event.target;
       const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || box.classList.contains("is-native") ||
           target.closest("[role='menu'], ." + P + "panel, ." + P + "chapters, ." + P + "playlist") ||
           ((key === " " || key === "Enter") && target.localName === "button") ||
           (target.localName === "input" && /^(Arrow|Home|End|Page)/.test(key))) {
