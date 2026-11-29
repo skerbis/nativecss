@@ -177,6 +177,62 @@
      (c.seek, c.playBtn, c.prevBtn, c.nextBtn, c.volume) in sein Layout, setzt bei Bedarf
      Haken (c.flash, c.keys, c.onPlay, c.onInput, c.onScrubEnd, c.onChapters,
      c.placeChapters, c.item, c.loaded, c.session, c.bigBtn) und ruft zuletzt c.start(). */
+  /* --- Untertitel/Kapitel per Skript statt <track> ------------------------------------
+     iOS 18 (Safari): Ein <video> mit <track>-Kindern scheitert beim Abspielen mit
+     MEDIA_ERR_SRC_NOT_SUPPORTED, obwohl Video und WebVTT stimmen (videojs/video.js#9648).
+     Deshalb übernimmt der Player jede <track>: Er legt mit addTextTrack() eine gleiche Spur
+     an, lädt die WebVTT-Datei selbst, setzt die Cues und nimmt das Element heraus. Ohne JS
+     bleibt das <track> stehen. Ereignis "ncss-trackload" (detail: die Spur) am Medium. */
+  function parseVtt(text) {
+    const toSec = (s) => s.trim().split(":").reverse().reduce((sum, v, i) => sum + parseFloat(v.replace(",", ".")) * 60 ** i, 0);
+    const cues = [];
+    String(text).replace(/\r\n?/g, "\n").split(/\n{2,}/).forEach((block) => {
+      const lines = block.split("\n");
+      const at = lines.findIndex((l) => l.includes("-->"));
+      if (at === -1) {
+        return;   // Kopf, NOTE, STYLE, REGION
+      }
+      const [from, rest] = lines[at].split("-->");
+      const end = rest.trim().split(/\s+/)[0];
+      const body = lines.slice(at + 1).join("\n").trim();
+      if (body) {
+        cues.push({ start: toSec(from), end: toSec(end), text: body });
+      }
+    });
+    return cues;
+  }
+  function adoptTracks(media) {
+    if (typeof media.addTextTrack !== "function" || typeof window.VTTCue !== "function") {
+      return;
+    }
+    // Spuren eines vorherigen Playlist-Eintrags lassen sich nicht entfernen, nur abschalten
+    Array.from(media.textTracks).forEach((tt) => {
+      if (tt._ncssAdopted) {
+        tt._ncssGone = true;
+        tt.mode = "disabled";
+      }
+    });
+    $$(media, "track").forEach((el) => {
+      const src = el.getAttribute("src");
+      if (!src) {
+        return;
+      }
+      const tt = media.addTextTrack(el.kind || "subtitles", el.label, el.srclang);
+      tt._ncssAdopted = true;
+      tt._ncssDefault = el.default;
+      tt.mode = el.kind === "chapters" ? "hidden" : "disabled";
+      el.parentNode.removeChild(el);
+      fetch(src, { credentials: "same-origin" }).then((r) => (r.ok ? r.text() : "")).then((text) => {
+        parseVtt(text).forEach((c) => {
+          try {
+            tt.addCue(new VTTCue(c.start, c.end, c.text));
+          } catch (e) { /* ungültige Zeit */ }
+        });
+        media.dispatchEvent(new CustomEvent("ncss-trackload", { detail: tt }));
+      }).catch(() => {});
+    });
+  }
+
   function init(box, media, cfg) {
     const P = cfg.P;
     const t = (key) => label(box, key, cfg.texts);
@@ -185,6 +241,7 @@
     box._c = c;
     media.setAttribute("data-ncss-player-media", attr(box, "exclusive") === "false" ? "solo" : "");
     media.controls = false;
+    adoptTracks(media);
     box.classList.add("is-enhanced");
     if (!box.hasAttribute("role")) {
       box.setAttribute("role", "group");
@@ -382,6 +439,24 @@
       c.onChapters?.();
     }
     function bindChapters() {
+      Array.from(media.textTracks).forEach((tt) => {
+        if (tt.kind !== "chapters" || !tt._ncssAdopted || tt._ncssGone || tt._ncssBound) {
+          return;
+        }
+        tt._ncssBound = true;
+        const read = () => {
+          const cues = Array.from(tt.cues || []);
+          if (cues.length && !tt._ncssGone) {
+            setChapters(cues.map((cue) => ({ start: cue.startTime, title: cue.text })));
+          }
+        };
+        read();
+        media.addEventListener("ncss-trackload", (event) => {
+          if (event.detail === tt) {
+            read();
+          }
+        });
+      });
       $$(media, "track").forEach((trackEl) => {
         if (trackEl.kind !== "chapters" || trackEl._ncssBound) {
           return;
@@ -455,6 +530,7 @@
       if (attr(a, "data-chapters")) {
         media.append(make("track", "", { kind: "chapters", src: attr(a, "data-chapters"), srclang: docLang }));
       }
+      adoptTracks(media);
       media.load();
       bindChapters();
       c.loaded?.();

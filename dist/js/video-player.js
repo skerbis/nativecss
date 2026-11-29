@@ -352,7 +352,7 @@
     let active = null;
     let lastLang = null;
     let captionsReady = false;
-    const textTracks = () => Array.from(media.textTracks).filter(isCaption);
+    const textTracks = () => Array.from(media.textTracks).filter((tr) => isCaption(tr) && !tr._ncssGone);
     function renderCues() {
       cues.replaceChildren();
       Array.from((active && active.activeCues) || []).forEach((cue) => {
@@ -396,8 +396,8 @@
         return;
       }
       captionsReady = true;
-      const defEl = $$(media, "track").find((tr) => tr.default && isCaption(tr));
-      const def = box.getAttribute("captions") || (defEl ? defEl.srclang : null);
+      const defEl = $$(media, "track").find((tr) => tr.default && isCaption(tr)) || tracks.find((tr) => tr._ncssDefault);
+      const def = box.getAttribute("captions") || (defEl ? defEl.srclang || defEl.language : null);
       lastLang = def || tracks[0].language;
       setCaptions(def, false);
       renderMenu();
