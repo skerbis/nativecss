@@ -4,6 +4,12 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-11-29
+
+### Behoben
+
+- **Zeitleiste abwechselnd: Listen in rechtsbündigen Einträgen.** In `.ncss-timeline--alternate` ist jeder zweite Eintrag rechtsbündig. Enthielt er eine Liste, standen Aufzählungspunkte bzw. Nummern ganz links und der Text rechts. Listen in diesen Einträgen setzen den Punkt jetzt in den Textfluss (`list-style-position: inside`), er steht direkt vor dem Text am rechten Rand.
+
 ## [1.5.0] - 2026-11-28
 
 ### Neu
