@@ -243,6 +243,7 @@
        Nav-Punkte selbst: größere Schrift, Textabstände (WCAG 1.4.12) oder nachgeladene
        Schriften ändern deren Größe auch bei gleicher Fensterbreite. Ändert sich der
        Inhalt, gilt die Hysterese nicht (sofort neu prüfen). */
+    var pending = false;
     var ro = new ResizeObserver(function (entries) {
       var compact = nav.getAttribute("data-ncss-nav-auto") === "compact";
       for (var i = 0; i < entries.length; i++) {
@@ -253,7 +254,15 @@
           break;
         }
       }
-      check();
+      /* Nicht in der Benachrichtigung selbst: check() ändert die Größe beobachteter Elemente, der Browser meldet sonst
+         "ResizeObserver loop completed with undelivered notifications". */
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(function () {
+          pending = false;
+          check();
+        });
+      }
     });
     nav.setAttribute("data-ncss-nav-auto", "inline");
     check();

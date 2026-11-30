@@ -4,6 +4,10 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+### Behoben
+
+- **Menü (`nav.js`):** Die automatische Umschaltung prüft im nächsten Frame statt in der Benachrichtigung – keine Meldung „ResizeObserver loop completed with undelivered notifications“ mehr (Safari, Chrome).
+
 ## [1.5.2] - 2026-11-29
 
 ### Behoben
