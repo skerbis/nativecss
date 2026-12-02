@@ -99,11 +99,11 @@
         <tr><td><code>--start</code></td><td>Media moves to the start (left), text at the end</td></tr>
         <tr><td><code>--reverse</code></td><td>The other way round: starts side by side, the media grows to full width, the text leaves</td></tr>
         <tr><td><code>--card</code> / <code>--circle</code></td><td>Shape morph into a rounded card with shadow / into a circle</td></tr>
-        <tr><td><code>--auto</code></td><td>Time-based instead of scroll-linked: no tall stage, nothing sticks - once the stage is almost fully in view, the media makes room by itself (once). Needs <code>js/morph.js</code>; threshold per container via <code>data-ncss-morph-threshold</code> (default <code>0.85</code>). Combines with <code>--start</code>, <code>--card</code>, <code>--circle</code>, not with <code>--reverse</code></td></tr>
+        <tr><td><code>--auto</code></td><td>Time-based instead of scroll-linked: no tall stage, nothing sticks - only once the media is completely visible (below a sticky header, <code>--ncss-morph-top</code>) does it make room by itself (once). Needs <code>js/morph.js</code>; share per container via <code>data-ncss-morph-threshold</code> (default <code>1</code> = completely). Combines with <code>--start</code>, <code>--card</code>, <code>--circle</code>, not with <code>--reverse</code></td></tr>
         <tr><td><code>--ncss-morph-size</code></td><td>Final media width (default <code>45%</code>)</td></tr>
         <tr><td><code>--ncss-morph-radius</code></td><td>Final radius (default <code>--ncss-radius-lg</code>, doubled with <code>--card</code>)</td></tr>
         <tr><td><code>--ncss-morph-height</code></td><td>Scroll distance = stage height (default <code>250vh</code>)</td></tr>
-        <tr><td><code>--ncss-morph-auto-height</code> / <code>--ncss-morph-duration</code></td><td>With <code>--auto</code>: stage height (default one screen height, at most <code>48rem</code>) and morph duration (default <code>1.4s</code>)</td></tr>
+        <tr><td><code>--ncss-morph-auto-height</code> / <code>--ncss-morph-duration</code></td><td>With <code>--auto</code>: stage height (default screen height minus header and <code>6rem</code>, at most <code>46rem</code>) and morph duration (default <code>1.4s</code>)</td></tr>
         <tr><td><code>--ncss-morph-gap</code> / <code>--ncss-morph-top</code></td><td>Gap between media and text; offset for a sticky header (e.g. <code>var(--ncss-topbar-height)</code>)</td></tr>
       </tbody>
     </table>

@@ -99,11 +99,11 @@
         <tr><td><code>--start</code></td><td>Medium wandert an den Anfang (links), Text am Ende</td></tr>
         <tr><td><code>--reverse</code></td><td>umgekehrt: beginnt nebeneinander, Medium wächst auf volle Breite, Text geht</td></tr>
         <tr><td><code>--card</code> / <code>--circle</code></td><td>Form-Morph zur abgerundeten Karte mit Schatten / zum Kreis</td></tr>
-        <tr><td><code>--auto</code></td><td>zeitgesteuert statt scrollgebunden: keine hohe Strecke, nichts klebt - steht die Bühne fast ganz im Bild, macht das Medium von allein Platz (einmal). Braucht <code>js/morph.js</code>; Schwelle je Container mit <code>data-ncss-morph-threshold</code> (Default <code>0.85</code>). Mit <code>--start</code>, <code>--card</code>, <code>--circle</code> kombinierbar, nicht mit <code>--reverse</code></td></tr>
+        <tr><td><code>--auto</code></td><td>zeitgesteuert statt scrollgebunden: keine hohe Strecke, nichts klebt - erst wenn das Medium komplett zu sehen ist (unterhalb einer klebenden Kopfleiste, <code>--ncss-morph-top</code>), macht es von allein Platz (einmal). Braucht <code>js/morph.js</code>; Anteil je Container mit <code>data-ncss-morph-threshold</code> änderbar (Default <code>1</code> = komplett). Mit <code>--start</code>, <code>--card</code>, <code>--circle</code> kombinierbar, nicht mit <code>--reverse</code></td></tr>
         <tr><td><code>--ncss-morph-size</code></td><td>Endbreite des Mediums (Default <code>45%</code>)</td></tr>
         <tr><td><code>--ncss-morph-radius</code></td><td>Endradius (Default <code>--ncss-radius-lg</code>, mit <code>--card</code> das Doppelte)</td></tr>
         <tr><td><code>--ncss-morph-height</code></td><td>Scroll-Strecke = Höhe der Bühne (Default <code>250vh</code>)</td></tr>
-        <tr><td><code>--ncss-morph-auto-height</code> / <code>--ncss-morph-duration</code></td><td>bei <code>--auto</code>: Höhe der Bühne (Default eine Bildschirmhöhe, höchstens <code>48rem</code>) und Dauer des Morphs (Default <code>1.4s</code>)</td></tr>
+        <tr><td><code>--ncss-morph-auto-height</code> / <code>--ncss-morph-duration</code></td><td>bei <code>--auto</code>: Höhe der Bühne (Default Bildschirmhöhe abzüglich Kopfleiste und <code>6rem</code>, höchstens <code>46rem</code>) und Dauer des Morphs (Default <code>1.4s</code>)</td></tr>
         <tr><td><code>--ncss-morph-gap</code> / <code>--ncss-morph-top</code></td><td>Abstand Medium/Text; Versatz für eine klebende Kopfleiste (z.B. <code>var(--ncss-topbar-height)</code>)</td></tr>
       </tbody>
     </table>

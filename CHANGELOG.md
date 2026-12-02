@@ -4,6 +4,12 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-02
+
+### Geändert
+
+- **Morphing `--auto`: erst bewegen, wenn das Medium komplett zu sehen ist.** `js/morph.js` prüft den sichtbaren Bereich unterhalb einer klebenden Kopfleiste (`--ncss-morph-top`), Default-Schwelle jetzt `1` (komplett, vorher `0.85`). Die Bühne ist etwas niedriger als das Fenster (Bildschirmhöhe abzüglich Kopfleiste und `6rem`, höchstens `46rem`), damit es beim Scrollen eine Strecke gibt, auf der das Medium ganz zu sehen ist.
+
 ## [1.6.0] - 2026-12-02
 
 ### Neu

@@ -40,8 +40,8 @@
  *   --circle   Form-Morph zum Kreis (z.B. Video → Kreis); Endgröße höchstens 72 % der
  *              Bühnenhöhe, damit der Kreis rund bleibt
  *   --auto     zeitgesteuert statt scrollgebunden: keine hohe Strecke, nichts klebt. Die
- *              Bühne ist eine Bildschirmhöhe hoch (gedeckelt); steht sie fast ganz im Bild,
- *              macht das Medium von allein Platz (--ncss-morph-duration). Braucht
+ *              Bühne ist etwas niedriger als das Fenster; erst wenn das Medium komplett zu
+ *              sehen ist (unter --ncss-morph-top), macht es von allein Platz (--ncss-morph-duration). Braucht
  *              js/morph.js - ohne Script, ohne Bewegung oder schmal: Endzustand wie oben.
  *              Mit --start, --card, --circle kombinierbar; --reverse wirkt hier nicht.
  * Parameter (Custom Properties auf .ncss-morph):
@@ -49,8 +49,8 @@
  *   --ncss-morph-radius  Endradius (Default --ncss-radius-lg, mit --card das Doppelte;
  *                        bei --circle ohne Wirkung)
  *   --ncss-morph-height  Scroll-Strecke = Höhe der Bühne (Default 250vh)
- *   --ncss-morph-auto-height  Höhe der Bühne bei --auto (Default eine Bildschirmhöhe
- *                        abzüglich --ncss-morph-top, höchstens 48rem)
+ *   --ncss-morph-auto-height  Höhe der Bühne bei --auto (Default Bildschirmhöhe abzüglich
+ *                        --ncss-morph-top und 6rem, höchstens 46rem)
  *   --ncss-morph-duration     Dauer des Morphs bei --auto (Default 1.4s)
  *   --ncss-morph-gap     Abstand Medium/Text (Default --ncss-space-lg)
  *   --ncss-morph-top     Versatz für eine sticky Kopfleiste (Default 0px), z.B.
@@ -317,15 +317,16 @@
 
 /* --- Zeitgesteuert: --auto (js/morph.js) ------------------------------------------------
    Dieselbe Bühne und dieselbe Fortschrittszahl wie oben, nur ohne Scroll-Strecke: die
-   Bühne ist eine Bildschirmhöhe hoch, die Spuren kleben nicht. Ohne Script steht der
+   Bühne ist etwas niedriger als das Fenster, die Spuren kleben nicht. Ohne Script steht der
    Endzustand (p = 1). js/morph.js setzt data-ncss-morph="ready" (Startzustand, p = 0,
-   ohne Übergang - nichts spult beim Laden rückwärts) und "done", sobald die Bühne fast
-   ganz im Bild ist: dann läuft p per Übergang (registrierte @property) auf 1. Läuft nur
+   ohne Übergang - nichts spult beim Laden rückwärts) und "done", sobald die Bühne komplett
+   zu sehen ist (unter --ncss-morph-top): dann läuft p per Übergang (registrierte @property) auf 1. Läuft nur
    dort, wo auch der Scroll-Modus läuft (gleiche Bedingungen, gleicher Bewegungsschalter). */
 @supports (animation-timeline: view()) {
   @container ncss-morph (width >= 40rem) and style(--_ncss-morph-motion: on) {
     .ncss-morph--auto .ncss-morph-stage {
-      block-size: var(--ncss-morph-auto-height, min(calc(100svh - var(--_ncss-morph-top)), 48rem));
+      /* etwas niedriger als der sichtbare Bereich: es gibt eine Scroll-Strecke, auf der das Medium komplett zu sehen ist */
+      block-size: var(--ncss-morph-auto-height, min(calc(100svh - var(--_ncss-morph-top) - 6rem), 46rem));
       view-timeline: none;
       animation: none;
       --_ncss-morph-p: 1;
