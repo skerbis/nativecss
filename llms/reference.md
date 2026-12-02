@@ -1990,8 +1990,8 @@ Modifier:
   --circle   Form-Morph zum Kreis (z.B. Video → Kreis); Endgröße höchstens 72 % der
              Bühnenhöhe, damit der Kreis rund bleibt
   --auto     zeitgesteuert statt scrollgebunden: keine hohe Strecke, nichts klebt. Die
-             Bühne ist eine Bildschirmhöhe hoch (gedeckelt); steht sie fast ganz im Bild,
-             macht das Medium von allein Platz (--ncss-morph-duration). Braucht
+             Bühne ist etwas niedriger als das Fenster; erst wenn das Medium komplett zu
+             sehen ist (unter --ncss-morph-top), macht es von allein Platz (--ncss-morph-duration). Braucht
              js/morph.js - ohne Script, ohne Bewegung oder schmal: Endzustand wie oben.
              Mit --start, --card, --circle kombinierbar; --reverse wirkt hier nicht.
 Parameter (Custom Properties auf .ncss-morph):
@@ -1999,8 +1999,8 @@ Parameter (Custom Properties auf .ncss-morph):
   --ncss-morph-radius  Endradius (Default --ncss-radius-lg, mit --card das Doppelte;
                        bei --circle ohne Wirkung)
   --ncss-morph-height  Scroll-Strecke = Höhe der Bühne (Default 250vh)
-  --ncss-morph-auto-height  Höhe der Bühne bei --auto (Default eine Bildschirmhöhe
-                       abzüglich --ncss-morph-top, höchstens 48rem)
+  --ncss-morph-auto-height  Höhe der Bühne bei --auto (Default Bildschirmhöhe abzüglich
+                       --ncss-morph-top und 6rem, höchstens 46rem)
   --ncss-morph-duration     Dauer des Morphs bei --auto (Default 1.4s)
   --ncss-morph-gap     Abstand Medium/Text (Default --ncss-space-lg)
   --ncss-morph-top     Versatz für eine sticky Kopfleiste (Default 0px), z.B.
@@ -4988,8 +4988,10 @@ macht von allein Platz, sobald die Bühne fast ganz im Bild ist - einmal, zeitge
 
 Ablauf: data-ncss-morph="ready" am Container hält den Startzustand (Medium in voller
 Breite), "done" startet den Übergang zum Endzustand. Event "ncss-morph" (bubbelt) beim
-Start. Schwelle: Anteil der sichtbaren Bühne, Default 0.85, je Container über
-data-ncss-morph-threshold (0-1).
+Start. Schwelle: Anteil der Bühne, der im sichtbaren Bereich stehen muss - Default 1 =
+das Medium ist komplett zu sehen, bevor es sich bewegt. Der sichtbare Bereich beginnt
+unter einer klebenden Kopfleiste (--ncss-morph-top am Container). Je Container über
+data-ncss-morph-threshold (0-1) änderbar.
 Unter prefers-reduced-motion, <html data-motion="reduce"> oder ohne IntersectionObserver
 tut das Script nichts - das CSS zeigt den Endzustand (Medium und Text nebeneinander).
 Ohne Script ebenso.

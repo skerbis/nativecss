@@ -11,8 +11,10 @@
  *
  * Ablauf: data-ncss-morph="ready" am Container hält den Startzustand (Medium in voller
  * Breite), "done" startet den Übergang zum Endzustand. Event "ncss-morph" (bubbelt) beim
- * Start. Schwelle: Anteil der sichtbaren Bühne, Default 0.85, je Container über
- * data-ncss-morph-threshold (0-1).
+ * Start. Schwelle: Anteil der Bühne, der im sichtbaren Bereich stehen muss - Default 1 =
+ * das Medium ist komplett zu sehen, bevor es sich bewegt. Der sichtbare Bereich beginnt
+ * unter einer klebenden Kopfleiste (--ncss-morph-top am Container). Je Container über
+ * data-ncss-morph-threshold (0-1) änderbar.
  * Unter prefers-reduced-motion, <html data-motion="reduce"> oder ohne IntersectionObserver
  * tut das Script nichts - das CSS zeigt den Endzustand (Medium und Text nebeneinander).
  * Ohne Script ebenso.
@@ -29,10 +31,44 @@
   }
   if (typeof IntersectionObserver === "undefined" || ncssReducedMotion()) return;
 
-  function start(el) {
-    if (el.getAttribute("data-ncss-morph") !== "ready") return;
-    el.setAttribute("data-ncss-morph", "done");
-    el.dispatchEvent(new CustomEvent("ncss-morph", { bubbles: true }));
+  var waiting = [];
+  var ticking = false;
+
+  // Höhe einer klebenden Kopfleiste (--ncss-morph-top, beliebige CSS-Länge) in Pixeln
+  function topOffset(el) {
+    var probe = document.createElement("div");
+    probe.style.cssText = "position:absolute;visibility:hidden;inline-size:0;block-size:var(--ncss-morph-top, 0px)";
+    el.appendChild(probe);
+    var h = probe.getBoundingClientRect().height;
+    probe.remove();
+    return h || 0;
+  }
+
+  function start(item) {
+    item.el.setAttribute("data-ncss-morph", "done");
+    item.el.dispatchEvent(new CustomEvent("ncss-morph", { bubbles: true }));
+    waiting = waiting.filter(function (w) { return w !== item; });
+  }
+
+  // Sichtbarer Anteil der Bühne zwischen Kopfleiste und unterem Fensterrand (1 px Toleranz)
+  function check() {
+    ticking = false;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    waiting.slice().forEach(function (item) {
+      if (!item.near) return;
+      item.top = topOffset(item.el);   // jedes Mal: Kopfleisten setzen ihre Höhe oft erst nach dem Laden
+      var r = item.stage.getBoundingClientRect();
+      if (r.height <= 0) return;
+      var top = Math.max(r.top, item.top - 1), bottom = Math.min(r.bottom, vh + 1);
+      var share = Math.max(0, bottom - top) / r.height;
+      // Bühne höher als der sichtbare Bereich: voll sichtbar nie erreichbar - dann genügt es, ihn zu füllen
+      var room = (vh - item.top) / r.height;
+      if (share >= Math.min(item.t, room) - 0.001) start(item);
+    });
+    if (!waiting.length) window.removeEventListener("scroll", onScroll);
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(check); }
   }
 
   function init(root) {
@@ -40,22 +76,20 @@
       var stage = el.querySelector(".ncss-morph-stage");
       if (!stage) return;
       var t = parseFloat(el.getAttribute("data-ncss-morph-threshold"));
-      if (!(t > 0 && t <= 1)) t = 0.85;
+      if (!(t > 0 && t <= 1)) t = 1;
       el.setAttribute("data-ncss-morph", "ready");
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          // Bühne höher als das Fenster (sehr niedrige Fenster): voll im Bild ist dann
-          // nie erreichbar - es reicht, wenn sie das Fenster zum größten Teil füllt.
-          var vh = e.rootBounds ? e.rootBounds.height : window.innerHeight;
-          var fills = e.intersectionRect.height >= Math.min(e.boundingClientRect.height * t, vh * 0.9);
-          if (e.isIntersecting && (e.intersectionRatio >= t || fills)) {
-            start(el);
-            io.disconnect();
-          }
-        });
-      }, { threshold: [0, 0.25, 0.5, 0.75, t, 1] });
-      io.observe(stage);
+      var item = { el: el, stage: stage, t: t, top: 0, near: false };
+      waiting.push(item);
+      // grob: nur Bühnen in der Nähe genau prüfen
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { item.near = e.isIntersecting; });
+        onScroll();
+      }).observe(stage);
     });
+    if (waiting.length) {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { init(); });
