@@ -1,6 +1,6 @@
 {
   "name": "@skerbis/nativecss",
-  "version": "1.5.3",
+  "version": "1.6.0",
   "description": "Natives CSS-Designsystem ohne Build-Schritt: Cascade Layers, Container Queries, light-dark(), native Elemente und Light-DOM-Web-Components. Einzeln einbindbar.",
   "keywords": [
     "css",
