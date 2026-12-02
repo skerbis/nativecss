@@ -65,7 +65,7 @@
 
 <section class="ncss-stack" id="morph" data-subnav-label="Morphing">
   <h2 class="demo-section-title">Morphing beim Scrollen</h2>
-  <p class="ncss-text-muted ncss-text-sm"><code>components/morph.css</code>, kein JS. Ein großes Bild, Video oder beliebiges Element startet in voller Breite und schrumpft beim Hindurchscrollen weich auf ca. 45&nbsp;% an den Rand - daneben wird Text (oder ein anderes Element) frei und gleitet herein. Oder andersrum. Technik: gepinnte Spuren in einer hohen Bühne, eine <code>view-timeline</code> treibt eine per <code>@property</code> typisierte Fortschrittszahl, daraus rechnen Größe, Radius und Einblendung.</p>
+  <p class="ncss-text-muted ncss-text-sm"><code>components/morph.css</code>, kein JS (nur die Variante <code>--auto</code> nutzt <code>js/morph.js</code>). Ein großes Bild, Video oder beliebiges Element startet in voller Breite und schrumpft beim Hindurchscrollen weich auf ca. 45&nbsp;% an den Rand - daneben wird Text (oder ein anderes Element) frei und gleitet herein. Oder andersrum. Technik: gepinnte Spuren in einer hohen Bühne, eine <code>view-timeline</code> treibt eine per <code>@property</code> typisierte Fortschrittszahl, daraus rechnen Größe, Radius und Einblendung.</p>
   <pre><code class="language-html">&lt;section class="ncss-morph" aria-label="Das Haus"&gt;
   &lt;div class="ncss-morph-stage"&gt;
     &lt;div class="ncss-morph-media"&gt;&lt;img src="haus.webp" alt="..."&gt;&lt;/div&gt;
@@ -99,14 +99,16 @@
         <tr><td><code>--start</code></td><td>Medium wandert an den Anfang (links), Text am Ende</td></tr>
         <tr><td><code>--reverse</code></td><td>umgekehrt: beginnt nebeneinander, Medium wächst auf volle Breite, Text geht</td></tr>
         <tr><td><code>--card</code> / <code>--circle</code></td><td>Form-Morph zur abgerundeten Karte mit Schatten / zum Kreis</td></tr>
+        <tr><td><code>--auto</code></td><td>zeitgesteuert statt scrollgebunden: keine hohe Strecke, nichts klebt - steht die Bühne fast ganz im Bild, macht das Medium von allein Platz (einmal). Braucht <code>js/morph.js</code>; Schwelle je Container mit <code>data-ncss-morph-threshold</code> (Default <code>0.85</code>). Mit <code>--start</code>, <code>--card</code>, <code>--circle</code> kombinierbar, nicht mit <code>--reverse</code></td></tr>
         <tr><td><code>--ncss-morph-size</code></td><td>Endbreite des Mediums (Default <code>45%</code>)</td></tr>
         <tr><td><code>--ncss-morph-radius</code></td><td>Endradius (Default <code>--ncss-radius-lg</code>, mit <code>--card</code> das Doppelte)</td></tr>
         <tr><td><code>--ncss-morph-height</code></td><td>Scroll-Strecke = Höhe der Bühne (Default <code>250vh</code>)</td></tr>
+        <tr><td><code>--ncss-morph-auto-height</code> / <code>--ncss-morph-duration</code></td><td>bei <code>--auto</code>: Höhe der Bühne (Default eine Bildschirmhöhe, höchstens <code>48rem</code>) und Dauer des Morphs (Default <code>1.4s</code>)</td></tr>
         <tr><td><code>--ncss-morph-gap</code> / <code>--ncss-morph-top</code></td><td>Abstand Medium/Text; Versatz für eine klebende Kopfleiste (z.B. <code>var(--ncss-topbar-height)</code>)</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="ncss-text-muted ncss-text-sm">Fallback und Barrierefreiheit: ohne <code>animation-timeline</code> (z.B. Firefox), bei <code>prefers-reduced-motion</code> oder <code>&lt;html data-motion="reduce"&gt;</code> (<a href="a11y-preferences.html">Einstellungen</a>; <code>data-motion="full"</code> hebt ein System-„reduzieren“ auf) und im Druck steht der Endzustand statisch da - Medium und Text nebeneinander, nichts klebt, keine hohe Strecke. In schmalen Containern (unter 40rem) steht das Medium über dem Text, ohne Morph. Der Text ist immer im DOM und lesbar; bekommt etwas in der Bühne Tastatur-Fokus, springt sie in den Endzustand. Videos: Pause-Schalter (WCAG 2.2.2) und Laden/Pausieren nach Bewegungs-Einstellung über <code>data-ncss-video-bg</code> + <code>js/video-bg.js</code> wie beim <a href="video-audio.html#video-bg">Hintergrundvideo</a>.</p>
+  <p class="ncss-text-muted ncss-text-sm">Fallback und Barrierefreiheit: ohne <code>animation-timeline</code> (z.B. Firefox), bei <code>prefers-reduced-motion</code> oder <code>&lt;html data-motion="reduce"&gt;</code> (<a href="a11y-preferences.html">Einstellungen</a>; <code>data-motion="full"</code> hebt ein System-„reduzieren“ auf) und im Druck steht der Endzustand statisch da - Medium und Text nebeneinander, nichts klebt, keine hohe Strecke. In schmalen Containern (unter 40rem) steht das Medium über dem Text, ohne Morph. Der Text ist immer im DOM und lesbar; bekommt etwas in der Bühne Tastatur-Fokus, springt sie in den Endzustand. Mit <code>--auto</code> gilt dasselbe, zusätzlich ohne Script: Endzustand. Videos: Pause-Schalter (WCAG 2.2.2) und Laden/Pausieren nach Bewegungs-Einstellung über <code>data-ncss-video-bg</code> + <code>js/video-bg.js</code> wie beim <a href="video-audio.html#video-bg">Hintergrundvideo</a>.</p>
 </section>
 
 <section class="ncss-stack" id="text-reveal">

@@ -125,6 +125,7 @@
 <script src="~/dist/js/marquee.js" defer></script>
 <script src="~/dist/js/reveal.js" defer></script>
 <script src="~/dist/js/video-bg.js" defer></script>
+<script src="~/dist/js/morph.js" defer></script>
 <script src="~/demo/assets/js/scroll-effects-demo.js" defer></script>
 -->
   <div class="ncss-container ncss-stack ncss-py-xl">
@@ -283,6 +284,16 @@
           <h3>And the other way round</h3>
           <p>Start small beside the text, then the image takes over the full width.</p>
           <p class="ncss-text-sm ncss-text-muted">Photo: <a href="https://pexels.com/photo/scenic-view-of-tranquil-lake-in-bavaria-31913082/">Branka Krnjaja / Pexels</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="ncss-morph ncss-morph--auto ncss-morph--card" style="--ncss-morph-top: var(--ncss-scroll-offset, var(--ncss-topbar-height));">
+      <div class="ncss-morph-stage">
+        <div class="ncss-morph-media"><img src="~/demo/assets/examples/hotel/haus-am-see.webp" alt="House by the lake with deck chairs on the lawn at the shore" width="1125" height="1500" loading="lazy"></div>
+        <div class="ncss-morph-content">
+          <p class="ncss-eyebrow"><code>--auto --card</code></p>
+          <h3>By itself, no scroll distance</h3>
+          <p>No sticking, no tall stage: once the image is fully in view, it makes room by itself - once, in just over a second. Needs <code>js/morph.js</code>.</p>
         </div>
       </div>
     </div>

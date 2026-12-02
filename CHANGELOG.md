@@ -4,6 +4,10 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+### Neu
+
+- **Morphing ohne Scroll-Strecke (`.ncss-morph--auto` + `js/morph.js`).** Neue Variante von `components/morph.css`: keine hohe Bühne, nichts klebt. Steht die Bühne fast ganz im Bild (Schwelle `data-ncss-morph-threshold`, Default `0.85`), macht das Medium von allein Platz – einmal, zeitgesteuert über dieselbe Fortschrittszahl (`--ncss-morph-duration`, Default `1.4s`; Höhe `--ncss-morph-auto-height`, Default eine Bildschirmhöhe, höchstens `48rem`). Kombinierbar mit `--start`, `--card`, `--circle`. Ohne Script, bei reduzierter Bewegung, Tastatur-Fokus in der Bühne oder in schmalen Containern steht der Endzustand wie bisher. Event `ncss-morph`, für nachgeladene Inhalte `ncss.morph.init(container)`.
+
 ## [1.5.3] - 2026-11-30
 
 ### Behoben

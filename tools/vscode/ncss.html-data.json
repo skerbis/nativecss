@@ -834,6 +834,20 @@
    }
   },
   {
+   "name": "data-ncss-morph",
+   "description": {
+    "kind": "markdown",
+    "value": "Morphing ohne Scroll-Strecke (components/morph.css, Modifier --auto): das Medium macht von allein Platz, sobald die Bühne fast ganz im Bild ist - einmal, zeitgesteuert\n\nQuelle: `components/morph.css`, `js/morph.js`"
+   }
+  },
+  {
+   "name": "data-ncss-morph-threshold",
+   "description": {
+    "kind": "markdown",
+    "value": "Morphing ohne Scroll-Strecke (components/morph.css, Modifier --auto): das Medium macht von allein Platz, sobald die Bühne fast ganz im Bild ist - einmal, zeitgesteuert\n\nQuelle: `js/morph.js`"
+   }
+  },
+  {
    "name": "data-ncss-nav-auto",
    "description": {
     "kind": "markdown",

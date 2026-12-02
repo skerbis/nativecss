@@ -65,7 +65,7 @@
 
 <section class="ncss-stack" id="morph" data-subnav-label="Morphing">
   <h2 class="demo-section-title">Morphing on scroll</h2>
-  <p class="ncss-text-muted ncss-text-sm"><code>components/morph.css</code>, no JS. A large image, video or any element starts at full width and smoothly shrinks to about 45&nbsp;% at the edge while you scroll through - text (or another element) is uncovered beside it and slides in. Or the other way round. Technique: pinned lanes in a tall stage, a <code>view-timeline</code> drives a progress number typed via <code>@property</code>, and size, radius and fade are calculated from it.</p>
+  <p class="ncss-text-muted ncss-text-sm"><code>components/morph.css</code>, no JS (only the <code>--auto</code> variant uses <code>js/morph.js</code>). A large image, video or any element starts at full width and smoothly shrinks to about 45&nbsp;% at the edge while you scroll through - text (or another element) is uncovered beside it and slides in. Or the other way round. Technique: pinned lanes in a tall stage, a <code>view-timeline</code> drives a progress number typed via <code>@property</code>, and size, radius and fade are calculated from it.</p>
   <pre><code class="language-html">&lt;section class="ncss-morph" aria-label="The house"&gt;
   &lt;div class="ncss-morph-stage"&gt;
     &lt;div class="ncss-morph-media"&gt;&lt;img src="house.webp" alt="..."&gt;&lt;/div&gt;
@@ -99,14 +99,16 @@
         <tr><td><code>--start</code></td><td>Media moves to the start (left), text at the end</td></tr>
         <tr><td><code>--reverse</code></td><td>The other way round: starts side by side, the media grows to full width, the text leaves</td></tr>
         <tr><td><code>--card</code> / <code>--circle</code></td><td>Shape morph into a rounded card with shadow / into a circle</td></tr>
+        <tr><td><code>--auto</code></td><td>Time-based instead of scroll-linked: no tall stage, nothing sticks - once the stage is almost fully in view, the media makes room by itself (once). Needs <code>js/morph.js</code>; threshold per container via <code>data-ncss-morph-threshold</code> (default <code>0.85</code>). Combines with <code>--start</code>, <code>--card</code>, <code>--circle</code>, not with <code>--reverse</code></td></tr>
         <tr><td><code>--ncss-morph-size</code></td><td>Final media width (default <code>45%</code>)</td></tr>
         <tr><td><code>--ncss-morph-radius</code></td><td>Final radius (default <code>--ncss-radius-lg</code>, doubled with <code>--card</code>)</td></tr>
         <tr><td><code>--ncss-morph-height</code></td><td>Scroll distance = stage height (default <code>250vh</code>)</td></tr>
+        <tr><td><code>--ncss-morph-auto-height</code> / <code>--ncss-morph-duration</code></td><td>With <code>--auto</code>: stage height (default one screen height, at most <code>48rem</code>) and morph duration (default <code>1.4s</code>)</td></tr>
         <tr><td><code>--ncss-morph-gap</code> / <code>--ncss-morph-top</code></td><td>Gap between media and text; offset for a sticky header (e.g. <code>var(--ncss-topbar-height)</code>)</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="ncss-text-muted ncss-text-sm">Fallback and accessibility: without <code>animation-timeline</code> (e.g. Firefox), with <code>prefers-reduced-motion</code> or <code>&lt;html data-motion="reduce"&gt;</code> (<a href="a11y-preferences.html">preferences</a>; <code>data-motion="full"</code> lifts a system "reduce") and in print the final state is shown statically - media and text side by side, nothing sticks, no tall section. In narrow containers (below 40rem) the media sits above the text, without morphing. The text is always in the DOM and readable; when something in the stage receives keyboard focus, it jumps to the final state. Videos: pause button (WCAG 2.2.2) and loading/pausing according to the motion preference via <code>data-ncss-video-bg</code> + <code>js/video-bg.js</code>, as with the <a href="video-audio.html#video-bg">background video</a>.</p>
+  <p class="ncss-text-muted ncss-text-sm">Fallback and accessibility: without <code>animation-timeline</code> (e.g. Firefox), with <code>prefers-reduced-motion</code> or <code>&lt;html data-motion="reduce"&gt;</code> (<a href="a11y-preferences.html">preferences</a>; <code>data-motion="full"</code> lifts a system "reduce") and in print the final state is shown statically - media and text side by side, nothing sticks, no tall section. In narrow containers (below 40rem) the media sits above the text, without morphing. The text is always in the DOM and readable; when something in the stage receives keyboard focus, it jumps to the final state. With <code>--auto</code> the same applies, plus without the script: final state. Videos: pause button (WCAG 2.2.2) and loading/pausing according to the motion preference via <code>data-ncss-video-bg</code> + <code>js/video-bg.js</code>, as with the <a href="video-audio.html#video-bg">background video</a>.</p>
 </section>
 
 <section class="ncss-stack" id="text-reveal">
