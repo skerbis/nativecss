@@ -39,11 +39,19 @@
  *   --card     Form-Morph zur abgerundeten Karte (größerer Radius + Schatten)
  *   --circle   Form-Morph zum Kreis (z.B. Video → Kreis); Endgröße höchstens 72 % der
  *              Bühnenhöhe, damit der Kreis rund bleibt
+ *   --auto     zeitgesteuert statt scrollgebunden: keine hohe Strecke, nichts klebt. Die
+ *              Bühne ist eine Bildschirmhöhe hoch (gedeckelt); steht sie fast ganz im Bild,
+ *              macht das Medium von allein Platz (--ncss-morph-duration). Braucht
+ *              js/morph.js - ohne Script, ohne Bewegung oder schmal: Endzustand wie oben.
+ *              Mit --start, --card, --circle kombinierbar; --reverse wirkt hier nicht.
  * Parameter (Custom Properties auf .ncss-morph):
  *   --ncss-morph-size    Endbreite des Mediums (Default 45%, Prozent der Breite)
  *   --ncss-morph-radius  Endradius (Default --ncss-radius-lg, mit --card das Doppelte;
  *                        bei --circle ohne Wirkung)
  *   --ncss-morph-height  Scroll-Strecke = Höhe der Bühne (Default 250vh)
+ *   --ncss-morph-auto-height  Höhe der Bühne bei --auto (Default eine Bildschirmhöhe
+ *                        abzüglich --ncss-morph-top, höchstens 48rem)
+ *   --ncss-morph-duration     Dauer des Morphs bei --auto (Default 1.4s)
  *   --ncss-morph-gap     Abstand Medium/Text (Default --ncss-space-lg)
  *   --ncss-morph-top     Versatz für eine sticky Kopfleiste (Default 0px), z.B.
  *                        style="--ncss-morph-top: var(--ncss-topbar-height)"
@@ -303,6 +311,40 @@
     }
     .ncss-morph--start .ncss-morph-content:dir(rtl) {
       --_ncss-morph-dir: 1;
+    }
+  }
+}
+
+/* --- Zeitgesteuert: --auto (js/morph.js) ------------------------------------------------
+   Dieselbe Bühne und dieselbe Fortschrittszahl wie oben, nur ohne Scroll-Strecke: die
+   Bühne ist eine Bildschirmhöhe hoch, die Spuren kleben nicht. Ohne Script steht der
+   Endzustand (p = 1). js/morph.js setzt data-ncss-morph="ready" (Startzustand, p = 0,
+   ohne Übergang - nichts spult beim Laden rückwärts) und "done", sobald die Bühne fast
+   ganz im Bild ist: dann läuft p per Übergang (registrierte @property) auf 1. Läuft nur
+   dort, wo auch der Scroll-Modus läuft (gleiche Bedingungen, gleicher Bewegungsschalter). */
+@supports (animation-timeline: view()) {
+  @container ncss-morph (width >= 40rem) and style(--_ncss-morph-motion: on) {
+    .ncss-morph--auto .ncss-morph-stage {
+      block-size: var(--ncss-morph-auto-height, min(calc(100svh - var(--_ncss-morph-top)), 48rem));
+      view-timeline: none;
+      animation: none;
+      --_ncss-morph-p: 1;
+    }
+    .ncss-morph--auto .ncss-morph-stage > :is(.ncss-morph-media, .ncss-morph-content) {
+      position: relative;
+      inset-block-start: auto;
+      block-size: 100%;
+    }
+    .ncss-morph--auto[data-ncss-morph="ready"] .ncss-morph-stage {
+      --_ncss-morph-p: 0;
+    }
+    .ncss-morph--auto[data-ncss-morph="done"] .ncss-morph-stage {
+      transition: --_ncss-morph-p var(--ncss-morph-duration, 1.4s) cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+    }
+    /* Tastatur-Fokus: sofort Endzustand (wie im Scroll-Modus) */
+    .ncss-morph--auto .ncss-morph-stage:focus-within {
+      --_ncss-morph-p: 1;
+      transition: none;
     }
   }
 }

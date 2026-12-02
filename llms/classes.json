@@ -1798,6 +1798,10 @@
  "ncss-morph": [
   "components/morph.css"
  ],
+ "ncss-morph--auto": [
+  "components/morph.css",
+  "js/morph.js"
+ ],
  "ncss-morph--card": [
   "components/morph.css"
  ],
@@ -1817,7 +1821,8 @@
   "components/morph.css"
  ],
  "ncss-morph-stage": [
-  "components/morph.css"
+  "components/morph.css",
+  "js/morph.js"
  ],
  "ncss-nav": [
   "components/nav-priority.css",

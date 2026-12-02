@@ -1498,6 +1498,14 @@
    "syntax": "*"
   },
   {
+   "name": "--ncss-morph-duration",
+   "description": {
+    "kind": "markdown",
+    "value": "NativeCSS-Token / Parameter.\n\n```css\n--ncss-morph-duration: 1.4s (Fallback in var());\n```\nQuelle: `components/morph.css`"
+   },
+   "syntax": "*"
+  },
+  {
    "name": "--ncss-morph-gap",
    "description": {
     "kind": "markdown",

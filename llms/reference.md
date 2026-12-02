@@ -6,7 +6,7 @@ Anleitung für Coding-Agents: `llms/GUIDE.md`.
 
 *English: generated header documentation of every file in `dist/` (comments are German).*
 
-Stand: 1013 Klassen, 25 Custom Elements, 61 data-ncss-Attribute, 232 Tokens.
+Stand: 1014 Klassen, 25 Custom Elements, 63 data-ncss-Attribute, 232 Tokens.
 
 ## Kern (dist/*.css)
 
@@ -1946,7 +1946,7 @@ ist Backdrop.
 
 ### `components/morph.css`
 
-Klassen (9): `.ncss-morph` `.ncss-morph--card` `.ncss-morph--circle` `.ncss-morph--reverse` `.ncss-morph--start` `.ncss-morph-content` `.ncss-morph-media` `.ncss-morph-stage` `.ncss-video-bg-toggle`
+Klassen (10): `.ncss-morph` `.ncss-morph--auto` `.ncss-morph--card` `.ncss-morph--circle` `.ncss-morph--reverse` `.ncss-morph--start` `.ncss-morph-content` `.ncss-morph-media` `.ncss-morph-stage` `.ncss-video-bg-toggle`
 
 ```text
 ncss - Morphing beim Scrollen (Layer "components"): ein großes Bild/Video/Element
@@ -1989,11 +1989,19 @@ Modifier:
   --card     Form-Morph zur abgerundeten Karte (größerer Radius + Schatten)
   --circle   Form-Morph zum Kreis (z.B. Video → Kreis); Endgröße höchstens 72 % der
              Bühnenhöhe, damit der Kreis rund bleibt
+  --auto     zeitgesteuert statt scrollgebunden: keine hohe Strecke, nichts klebt. Die
+             Bühne ist eine Bildschirmhöhe hoch (gedeckelt); steht sie fast ganz im Bild,
+             macht das Medium von allein Platz (--ncss-morph-duration). Braucht
+             js/morph.js - ohne Script, ohne Bewegung oder schmal: Endzustand wie oben.
+             Mit --start, --card, --circle kombinierbar; --reverse wirkt hier nicht.
 Parameter (Custom Properties auf .ncss-morph):
   --ncss-morph-size    Endbreite des Mediums (Default 45%, Prozent der Breite)
   --ncss-morph-radius  Endradius (Default --ncss-radius-lg, mit --card das Doppelte;
                        bei --circle ohne Wirkung)
   --ncss-morph-height  Scroll-Strecke = Höhe der Bühne (Default 250vh)
+  --ncss-morph-auto-height  Höhe der Bühne bei --auto (Default eine Bildschirmhöhe
+                       abzüglich --ncss-morph-top, höchstens 48rem)
+  --ncss-morph-duration     Dauer des Morphs bei --auto (Default 1.4s)
   --ncss-morph-gap     Abstand Medium/Text (Default --ncss-space-lg)
   --ncss-morph-top     Versatz für eine sticky Kopfleiste (Default 0px), z.B.
                        style="--ncss-morph-top: var(--ncss-topbar-height)"
@@ -4878,6 +4886,8 @@ Einbindung: <script src="ncss/js/marquee.js" defer></script>
 
 data-Attribute: `data-ncss-player-media`
 
+Events: `ncss-trackload`
+
 ```text
 ncss - gemeinsamer Kern von <ncss-video-player> und <ncss-audio-player> (js/video-player.js,
 js/audio-player.js). Kein eigenes Element - nur die Logik, die beide Player teilen:
@@ -4957,6 +4967,34 @@ ein kurzes Aufblitzen der rohen Zielseite vor dem Rücksprung in Kauf genommen
 (rein clientseitig, ohne Server-Mitwirkung nicht vermeidbar) - ohne dieses
 Meta-Tag bleibt eine Zielseite einfach für sich stehen (reiner
 Progressive-Enhancement-Fallback, kein Rücksprung).
+```
+
+### `js/morph.js`
+
+data-Attribute: `data-ncss-morph`, `data-ncss-morph-threshold`
+
+Events: `ncss-morph`
+
+```text
+ncss - Morphing ohne Scroll-Strecke (components/morph.css, Modifier --auto): das Medium
+macht von allein Platz, sobald die Bühne fast ganz im Bild ist - einmal, zeitgesteuert.
+
+  <section class="ncss-morph ncss-morph--auto" aria-label="...">
+    <div class="ncss-morph-stage">
+      <div class="ncss-morph-media"><img src="..." alt="..."></div>
+      <div class="ncss-morph-content">...</div>
+    </div>
+  </section>
+
+Ablauf: data-ncss-morph="ready" am Container hält den Startzustand (Medium in voller
+Breite), "done" startet den Übergang zum Endzustand. Event "ncss-morph" (bubbelt) beim
+Start. Schwelle: Anteil der sichtbaren Bühne, Default 0.85, je Container über
+data-ncss-morph-threshold (0-1).
+Unter prefers-reduced-motion, <html data-motion="reduce"> oder ohne IntersectionObserver
+tut das Script nichts - das CSS zeigt den Endzustand (Medium und Text nebeneinander).
+Ohne Script ebenso.
+
+Benötigt: components/morph.css. Einbindung: <script src="ncss/js/morph.js" defer></script>
 ```
 
 ### `js/nav-drilldown.js`

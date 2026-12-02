@@ -1213,6 +1213,19 @@
    ],
    "description": "<ncss-dropzone>: Drag & Drop + Dateiliste für ein ECHTES <input type=\"file\"> (Markup/Optik siehe components/dropzone.css)"
   },
+  "data-ncss-morph": {
+   "files": [
+    "components/morph.css",
+    "js/morph.js"
+   ],
+   "description": "Morphing ohne Scroll-Strecke (components/morph.css, Modifier --auto): das Medium macht von allein Platz, sobald die Bühne fast ganz im Bild ist - einmal, zeitgesteuert"
+  },
+  "data-ncss-morph-threshold": {
+   "files": [
+    "js/morph.js"
+   ],
+   "description": "Morphing ohne Scroll-Strecke (components/morph.css, Modifier --auto): das Medium macht von allein Platz, sobald die Bühne fast ganz im Bild ist - einmal, zeitgesteuert"
+  },
   "data-ncss-nav-auto": {
    "files": [
     "components/nav.css",
@@ -1474,6 +1487,7 @@
   "ncss-media-ended",
   "ncss-media-pause",
   "ncss-media-play",
+  "ncss-morph",
   "ncss-nav-change",
   "ncss-notification-close",
   "ncss-preferences-change",
@@ -1488,6 +1502,7 @@
   "ncss-tabs-change",
   "ncss-tooltip-hide",
   "ncss-tooltip-show",
+  "ncss-trackload",
   "ncss-video-bg-change",
   "ncss-video-float-dock",
   "ncss-video-float-undock",
@@ -1818,7 +1833,9 @@
    "dataAttributes": [
     "data-ncss-player-media"
    ],
-   "events": [],
+   "events": [
+    "ncss-trackload"
+   ],
    "api": []
   },
   "js/modal-router.js": {
@@ -1827,6 +1844,18 @@
    "dataAttributes": [],
    "events": [
     "ncss-content-change"
+   ],
+   "api": []
+  },
+  "js/morph.js": {
+   "description": "Morphing ohne Scroll-Strecke (components/morph.css, Modifier --auto): das Medium macht von allein Platz, sobald die Bühne fast ganz im Bild ist - einmal, zeitgesteuert",
+   "elements": [],
+   "dataAttributes": [
+    "data-ncss-morph",
+    "data-ncss-morph-threshold"
+   ],
+   "events": [
+    "ncss-morph"
    ],
    "api": []
   },
