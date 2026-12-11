@@ -9,11 +9,15 @@
  *   <ncss-preferences></ncss-preferences>                 Button "Darstellung" + Popover
  *   <ncss-preferences inline></ncss-preferences>          Bedienfeld direkt (z.B. eigene Seite)
  *   <ncss-preferences settings="theme text links"></ncss-preferences>   nur eine Auswahl
+ *   <ncss-preferences size="lg"></ncss-preferences>       Bedienfeld größer (Default: kompakt)
  *   <script src="js/preferences.js" defer></script>
  * Wirkung der Einstellungen: colors.css (Farbschema, Kontrast) und reset.css (Bewegung,
  * Schriftgröße, Textabstände, Links, Fokus) - diese Datei stylt nur das Bedienfeld.
  *
  * Ohne JS bleibt das Element verborgen, es gelten die Systemeinstellungen.
+ * Größe: Alle Maße des Bedienfelds hängen in em an --ncss-preferences-font-size (Default
+ * --ncss-font-size-sm, mit size="lg" --ncss-font-size-base) - es wächst mit der gewählten
+ * Schriftgröße mit, Bedienflächen bleiben mindestens 24px hoch (WCAG 2.5.8).
  * Abhängigkeiten (Cherry-Picking): colors.css/tokens.css/reset.css (+ base). Keine andere
  * Komponente nötig (eigenes Icon, eigene Segment-/Schalter-Optik).
  */
@@ -62,9 +66,14 @@ ncss-preferences[inline] {
 }
 
 /* --- Bedienfeld ------------------------------------------------------------------------- */
+ncss-preferences[size="lg"] {
+  --ncss-preferences-font-size: var(--ncss-font-size-base);
+}
 .ncss-preferences-panel {
   display: grid;
-  gap: var(--ncss-space-xs);
+  gap: 0.75em;
+  font-size: var(--ncss-preferences-font-size, var(--ncss-font-size-sm));
+  line-height: 1.4;
   color: var(--ncss-color-text);
   background-color: var(--ncss-color-surface);
   text-align: start;
@@ -76,10 +85,10 @@ ncss-preferences[inline] {
   margin-block-start: var(--ncss-space-2xs);
   position-area: bottom span-left;
   position-try-fallbacks: flip-block, flip-inline;
-  inline-size: min(24rem, calc(100vw - 2 * var(--ncss-space-xs)));
+  inline-size: min(22em, calc(100vw - 2 * var(--ncss-space-xs)));
   max-block-size: calc(100svh - 2 * var(--ncss-space-xs));
   overflow-y: auto;
-  padding: var(--ncss-space-sm);
+  padding: 1.1em;
   border: var(--ncss-border-width) solid var(--ncss-color-border);
   border-radius: var(--ncss-radius-lg);
   box-shadow: var(--ncss-shadow-lg);
@@ -103,7 +112,7 @@ ncss-preferences[inline] {
   margin: 0;
 }
 ncss-preferences[inline] .ncss-preferences-panel {
-  padding: var(--ncss-space-sm);
+  padding: 1.1em;
   border: var(--ncss-border-width) solid var(--ncss-color-border);
   border-radius: var(--ncss-radius-lg);
 }
@@ -111,11 +120,12 @@ ncss-preferences[inline] .ncss-preferences-panel {
   margin: 0;
 }
 .ncss-preferences-title {
-  font-size: var(--ncss-font-size-md);
+  font-size: 1.2em;
+  line-height: 1.25;
 }
 .ncss-preferences-intro,
 .ncss-preferences-hint {
-  font-size: var(--ncss-font-size-sm);
+  font-size: 0.93em;
   color: var(--ncss-color-text-muted);
 }
 .ncss-preferences-group {
@@ -126,9 +136,8 @@ ncss-preferences[inline] .ncss-preferences-panel {
 }
 .ncss-preferences-group legend {
   padding: 0;
-  margin-block-end: var(--ncss-space-3xs, 0.25rem);
+  margin-block-end: 0.35em;
   font-weight: var(--ncss-font-weight-semibold);
-  font-size: var(--ncss-font-size-sm);
 }
 
 /* Segmente: echte Radios, optisch als Schaltfläche (Radio selbst nur visuell versteckt -
@@ -159,10 +168,9 @@ ncss-preferences[inline] .ncss-preferences-panel {
   flex: 1 1 auto;
   display: grid;
   place-items: center;
-  min-block-size: 2.5rem;
-  padding-inline: var(--ncss-space-2xs);
+  min-block-size: max(24px, 2.15em);
+  padding-inline: 0.6em;
   border-radius: calc(var(--ncss-radius-sm) - 2px);
-  font-size: var(--ncss-font-size-sm);
   font-weight: var(--ncss-font-weight-medium);
   white-space: nowrap;
 }
@@ -185,8 +193,8 @@ ncss-preferences[inline] .ncss-preferences-panel {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--ncss-space-xs);
-  min-block-size: 2.75rem;
+  gap: 0.75em;
+  min-block-size: max(24px, 2.15em);
   cursor: pointer;
 }
 .ncss-preferences-switch input {
@@ -194,8 +202,8 @@ ncss-preferences[inline] .ncss-preferences-panel {
   flex: 0 0 auto;
   order: 2;
   position: relative;
-  inline-size: 2.75rem;
-  block-size: 1.5rem;
+  inline-size: 2.5em;
+  block-size: 1.4em;
   margin: 0;
   border: var(--ncss-border-width) solid var(--ncss-color-text-muted);
   border-radius: var(--ncss-radius-full);
@@ -208,8 +216,8 @@ ncss-preferences[inline] .ncss-preferences-panel {
   position: absolute;
   inset-block-start: 50%;
   inset-inline-start: 3px;
-  inline-size: 1.05rem;
-  block-size: 1.05rem;
+  inline-size: 0.95em;
+  block-size: 0.95em;
   translate: 0 -50%;
   border-radius: 50%;
   background-color: var(--ncss-color-text-muted);
@@ -220,7 +228,7 @@ ncss-preferences[inline] .ncss-preferences-panel {
   background-color: var(--ncss-color-brand);
 }
 .ncss-preferences-switch input:checked::before {
-  inset-inline-start: calc(100% - 1.05rem - 3px);
+  inset-inline-start: calc(100% - 0.95em - 3px);
   background-color: var(--ncss-color-brand-contrast);
 }
 .ncss-preferences-switch input:focus-visible {
@@ -232,11 +240,13 @@ ncss-preferences[inline] .ncss-preferences-panel {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--ncss-space-2xs);
+  gap: 0.5em;
+  margin-block-start: 0.25em;
 }
 .ncss-preferences-actions button {
-  min-block-size: 2.75rem;
-  padding-inline: var(--ncss-space-sm);
+  min-block-size: max(24px, 2.4em);
+  padding-inline: 1em;
+  font-size: 1em;
   border: var(--ncss-border-width) solid color-mix(in oklch, currentColor 25%, transparent);
   border-radius: var(--ncss-radius-sm);
   font-weight: var(--ncss-font-weight-semibold);

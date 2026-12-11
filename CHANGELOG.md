@@ -4,6 +4,16 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-11
+
+### Geändert
+
+- **Darstellungs-Panel (`<ncss-preferences>`) kompakter.** Schrift `--ncss-font-size-sm` statt Grundschrift, schmaler (`22em`), engere Abstände, flachere Segmente, Schalter und Knöpfe. Alle Maße hängen in `em` an der Schrift des Panels und wachsen mit der gewählten Schriftgröße mit; Bedienflächen bleiben mindestens 24 px hoch (WCAG 2.5.8).
+
+### Neu
+
+- **`size="lg"`** an `<ncss-preferences>` für das größere Panel (Grundschrift), eigene Größe per `--ncss-preferences-font-size`.
+
 ## [1.6.1] - 2026-12-02
 
 ### Geändert
