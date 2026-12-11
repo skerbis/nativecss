@@ -6,7 +6,7 @@ Anleitung für Coding-Agents: `llms/GUIDE.md`.
 
 *English: generated header documentation of every file in `dist/` (comments are German).*
 
-Stand: 1014 Klassen, 25 Custom Elements, 63 data-ncss-Attribute, 232 Tokens.
+Stand: 1014 Klassen, 25 Custom Elements, 63 data-ncss-Attribute, 233 Tokens.
 
 ## Kern (dist/*.css)
 
@@ -2412,11 +2412,15 @@ Markup (den Rest baut js/preferences.js):
   <ncss-preferences></ncss-preferences>                 Button "Darstellung" + Popover
   <ncss-preferences inline></ncss-preferences>          Bedienfeld direkt (z.B. eigene Seite)
   <ncss-preferences settings="theme text links"></ncss-preferences>   nur eine Auswahl
+  <ncss-preferences size="lg"></ncss-preferences>       Bedienfeld größer (Default: kompakt)
   <script src="js/preferences.js" defer></script>
 Wirkung der Einstellungen: colors.css (Farbschema, Kontrast) und reset.css (Bewegung,
 Schriftgröße, Textabstände, Links, Fokus) - diese Datei stylt nur das Bedienfeld.
 
 Ohne JS bleibt das Element verborgen, es gelten die Systemeinstellungen.
+Größe: Alle Maße des Bedienfelds hängen in em an --ncss-preferences-font-size (Default
+--ncss-font-size-sm, mit size="lg" --ncss-font-size-base) - es wächst mit der gewählten
+Schriftgröße mit, Bedienflächen bleiben mindestens 24px hoch (WCAG 2.5.8).
 Abhängigkeiten (Cherry-Picking): colors.css/tokens.css/reset.css (+ base). Keine andere
 Komponente nötig (eigenes Icon, eigene Segment-/Schalter-Optik).
 ```

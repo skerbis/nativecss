@@ -1674,6 +1674,14 @@
    "syntax": "*"
   },
   {
+   "name": "--ncss-preferences-font-size",
+   "description": {
+    "kind": "markdown",
+    "value": "NativeCSS-Token / Parameter.\n\n```css\n--ncss-preferences-font-size: var(--ncss-font-size-base);\n```\nQuelle: `components/preferences.css`"
+   },
+   "syntax": "*"
+  },
+  {
    "name": "--ncss-pricing-gap",
    "description": {
     "kind": "markdown",
