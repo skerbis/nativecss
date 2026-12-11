@@ -4,6 +4,12 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-11
+
+### Behoben
+
+- **„Größere Text- und Zeilenabstände“ (Profil „Leichter lesen“) zerlegte Kopfzeile und Navigation.** Die Regel in `reset.css` galt mit `*` für jedes Element - auch für Navigation, Werkzeugleisten, Knöpfe und das Panel selbst; Menüs brachen um, die Kopfzeile wurde hoch. Jetzt wirken die Abstände nur im Lesetext (`p`, `li`, `dd`, `dt`, `blockquote`, `figcaption`, `td`, `th`) außerhalb von `header`, `nav`, `menu`, Werkzeugleisten, Menüs, Tab-Listen und `<ncss-preferences>`. Werte etwas ruhiger (Zeilenhöhe 1,7, Laufweite 0,04em, Wortabstand 0,12em, Absatzabstand 1,5em); Code (`code`, `kbd`, `samp`, `pre`) bleibt ohne Laufweite. Layouts sollen die vollen WCAG-1.4.12-Werte weiterhin aushalten.
+
 ## [1.7.0] - 2026-12-11
 
 ### Geändert

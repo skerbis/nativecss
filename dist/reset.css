@@ -171,14 +171,22 @@ p, h1, h2, h3, h4, h5, h6 {
 :root[data-text-scale="115"] { font-size: 115% !important; }
 :root[data-text-scale="130"] { font-size: 130% !important; }
 
-/* Textabstände nach WCAG 1.4.12 (die vier Werte des Erfolgskriteriums). */
-:root[data-text-spacing] * {
-  line-height: 1.5 !important;
-  letter-spacing: 0.12em !important;
-  word-spacing: 0.16em !important;
+/* Textabstände: Lesetext luftiger - Zeilen, Wörter, Buchstaben, Absätze. Bewusst nur
+   Fließtext, nicht Kopfzeile, Navigation, Werkzeugleisten, Knöpfe und das Panel selbst:
+   dort brechen größere Abstände nur Bedienelemente um, ohne das Lesen zu erleichtern.
+   Layouts sollen die vollen WCAG-1.4.12-Werte trotzdem aushalten (Test: a11y-zoom). */
+:root[data-text-spacing] :is(p, li, dd, dt, blockquote, figcaption, td, th):not(:is(header, nav, menu, [role="toolbar"], [role="menu"], [role="menubar"], [role="tablist"], ncss-preferences, .ncss-btn) *) {
+  line-height: 1.7 !important;
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.12em !important;
 }
-:root[data-text-spacing] :is(p, li, dd, blockquote) {
-  margin-block-end: 2em !important;
+/* Monospace hat feste Zeichenbreiten - Laufweite macht Code nur schwerer lesbar. */
+:root[data-text-spacing] :is(code, kbd, samp, pre) {
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+}
+:root[data-text-spacing] :is(p, blockquote):not(:is(header, nav, ncss-preferences, [role="toolbar"]) *) {
+  margin-block-end: 1.5em !important;
 }
 
 /* Links immer unterstreichen - Text-Links, nicht wie Buttons gestaltete Links. */

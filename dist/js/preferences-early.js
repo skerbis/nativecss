@@ -17,7 +17,7 @@
  *   data-text-scale="115|130"       Schriftgröße
  *   data-ncss-font="hyperlegible|lexend|opendyslexic"   Lese-Schrift
  *                                   (Wirkung in components/preferences-fonts.css)
- *   data-text-spacing               Textabstände nach WCAG 1.4.12
+ *   data-text-spacing               größere Abstände im Lesetext (reset.css)
  *   data-links="underline"          Links immer unterstreichen
  *   data-focus="strong"             verstärkter Fokus-Rahmen
  */

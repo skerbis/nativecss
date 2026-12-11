@@ -343,7 +343,7 @@
    "name": "ncss-preferences",
    "description": {
     "kind": "markdown",
-    "value": "<ncss-preferences>: Darstellungs-Einstellungen für Besucher (siehe components/preferences.css für Markup)\n\nScript: `js/preferences.js` · CSS: `components/preferences.css`\n\nEvents: `ncss-preferences-change`"
+    "value": "<ncss-preferences>: Darstellungs-Einstellungen für Besucher (siehe components/preferences.css für Markup)\n\nScript: `js/preferences.js` · CSS: `components/preferences.css`, `reset.css`\n\nEvents: `ncss-preferences-change`"
    },
    "attributes": [
     {
