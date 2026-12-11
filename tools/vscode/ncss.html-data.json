@@ -353,7 +353,15 @@
     },
     {
      "name": "settings",
-     "description": "Auswahl/Reihenfolge (\"font\" nur mit components/preferences-fonts.css) data-label-<schlüssel>=\"…\"  jeden Text überschreiben (Schlüssel siehe TEXTS unten, camelCase als kebab-case: motionHint -> data-label-motion-hint) - Default/Beispiel: `theme contrast motion text font spacing links focus`"
+     "description": "Auswahl/Reihenfolge (\"font\" nur mit components/preferences-fonts.css) - Default/Beispiel: `theme contrast motion text font spacing links focus`"
+    },
+    {
+     "name": "profiles",
+     "description": "ohne Profile: alle Einstellungen untereinander (Darstellung bis 1.7) - Default/Beispiel: `none`"
+    },
+    {
+     "name": "tone",
+     "description": "Anrede der Profil-Texte im Deutschen (Default neutral, ohne du/Sie) data-label-<schlüssel>=\"…\"  jeden Text überschreiben (Schlüssel siehe TEXTS unten, camelCase als kebab-case: motionHint -> data-label-motion-hint) - Default/Beispiel: `formal|informal`"
     }
    ],
    "references": [
