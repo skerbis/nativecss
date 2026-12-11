@@ -206,7 +206,9 @@
         this._ready = true;
         var self = this;
         var n = ++counter;
-        var lang = ((this.closest("[lang]") || root).getAttribute("lang") || "de").slice(0, 2) === "en" ? "en" : "de";
+        // Sprache des nächsten lang-Attributs; andere als de/en bekommen Englisch (Texte per data-label-… übersetzbar).
+        var code = ((this.closest("[lang]") || root).getAttribute("lang") || "de").slice(0, 2).toLowerCase();
+        var lang = TEXTS[code] ? code : "en";
         var tone = TONES[this.getAttribute("tone")];
         var t = function (key) {
           return self.getAttribute("data-label-" + key.replace(/[A-Z]/g, function (m) { return "-" + m.toLowerCase(); })) ||

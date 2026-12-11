@@ -13,6 +13,7 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 ### Neu
 
 - **Profile im Darstellungs-Panel (Standard).** `<ncss-preferences>` fragt zuerst nach dem Bedürfnis: „Wie mein Gerät“, „Besser sehen“ (Kontrast erhöht, 115 %, Links unterstrichen), „Leichter lesen“ (Atkinson Hyperlegible, größere Abstände), „Ruhige Seite“ (Bewegung reduziert), „Mit Tastatur“ (Fokus-Rahmen, Links). Ein Profil setzt nur die unter `settings` angebotenen Werte; unter „Selbst einstellen“ stehen die Einzelwerte in den Gruppen Farbe, Text und Bedienung, Abweichungen markiert „angepasst“. Gespeichert wird zusätzlich `profile` in `ncss-prefs`. `profiles="none"` zeigt die bisherige Liste.
+- **Andere Sprachen:** Seiten, deren `lang` weder Deutsch noch Englisch ist, bekommen die englischen Texte (bisher Deutsch); jede Sprache lässt sich über `data-label-…` vollständig übersetzen.
 - **Anrede wählbar:** `tone="formal"` („Wie lesen Sie am besten?“) oder `tone="informal"` (du); Default neutral.
 - **`size="lg"`** an `<ncss-preferences>` für das größere Panel (Grundschrift), eigene Größe per `--ncss-preferences-font-size`.
 
