@@ -10,6 +10,8 @@
  *   <ncss-preferences inline></ncss-preferences>          Bedienfeld direkt (z.B. eigene Seite)
  *   <ncss-preferences settings="theme text links"></ncss-preferences>   nur eine Auswahl
  *   <ncss-preferences size="lg"></ncss-preferences>       Bedienfeld größer (Default: kompakt)
+ *   <ncss-preferences tone="formal"></ncss-preferences>   förmliche Anrede (Sie), "informal" = du
+ *   <ncss-preferences profiles="none"></ncss-preferences> ohne Profile, alle Einstellungen untereinander
  *   <script src="js/preferences.js" defer></script>
  * Wirkung der Einstellungen: colors.css (Farbschema, Kontrast) und reset.css (Bewegung,
  * Schriftgröße, Textabstände, Links, Fokus) - diese Datei stylt nur das Bedienfeld.
@@ -188,6 +190,196 @@ ncss-preferences[inline] .ncss-preferences-panel {
   }
 }
 
+/* --- Profile (Default) --------------------------------------------------------------------
+   Radiogruppe als Karten; unter "Selbst einstellen" (<details>) die Einzelwerte in Gruppen. */
+.ncss-preferences-profiles {
+  display: grid;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.ncss-preferences-profile {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.4em 1fr;
+  gap: 0.75em;
+  align-items: center;
+  padding: 0.5em 0.75em;
+  border: var(--ncss-border-width) solid var(--ncss-color-border);
+  border-radius: var(--ncss-radius-md, 0.75rem);
+  cursor: pointer;
+}
+.ncss-preferences-profile input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ncss-preferences-profile-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.4em;
+  block-size: 2.4em;
+  border-radius: var(--ncss-radius-sm);
+  background-color: color-mix(in oklch, currentColor 7%, transparent);
+}
+.ncss-preferences-profile-icon svg {
+  inline-size: 1.3em;
+  block-size: 1.3em;
+}
+.ncss-preferences-profile-text {
+  display: grid;
+  gap: 0.1em;
+  min-inline-size: 0;
+}
+.ncss-preferences-profile-text small {
+  color: var(--ncss-color-text-muted);
+  font-size: 0.88em;
+  line-height: 1.35;
+}
+.ncss-preferences-profile:has(input:checked) {
+  border-color: var(--ncss-color-brand);
+  background-color: color-mix(in oklch, var(--ncss-color-brand) 9%, var(--ncss-color-surface));
+}
+.ncss-preferences-profile:has(input:checked) .ncss-preferences-profile-icon {
+  background-color: var(--ncss-color-brand);
+  color: var(--ncss-color-brand-contrast);
+}
+.ncss-preferences-profile:has(input:focus-visible) {
+  outline: var(--ncss-focus-ring-width, 2px) solid var(--ncss-color-focus-ring);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ncss-preferences-profile:not(:has(input:checked)):hover {
+    background-color: color-mix(in oklch, currentColor 5%, transparent);
+  }
+}
+.ncss-preferences-adjusted {
+  display: inline-block;
+  margin-inline-start: 0.3em;
+  padding: 0 0.5em;
+  border: var(--ncss-border-width) solid var(--ncss-color-brand);
+  border-radius: var(--ncss-radius-full);
+  color: var(--ncss-color-brand);
+  background-color: var(--ncss-color-surface);
+  font-size: 0.75em;
+  font-weight: var(--ncss-font-weight-semibold);
+  vertical-align: 0.1em;
+}
+.ncss-preferences-adjusted[hidden] {
+  display: none;
+}
+/* "Selbst einstellen" offen: nur das gewählte Profil bleibt stehen. */
+.ncss-preferences-panel[data-custom-open] .ncss-preferences-profile:not(:has(input:checked)) {
+  display: none;
+}
+.ncss-preferences-change {
+  justify-self: end;
+  margin-block-start: -0.4em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ncss-color-brand);
+  font-size: 0.9em;
+  font-weight: var(--ncss-font-weight-semibold);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.ncss-preferences-change[hidden] {
+  display: none;
+}
+.ncss-preferences-custom {
+  border-block-start: var(--ncss-border-width) solid var(--ncss-color-border);
+}
+.ncss-preferences-custom > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-block-size: max(24px, 2.4em);
+  font-weight: var(--ncss-font-weight-semibold);
+  cursor: pointer;
+  list-style: none;
+}
+.ncss-preferences-custom > summary::-webkit-details-marker {
+  display: none;
+}
+.ncss-preferences-custom > summary::after {
+  content: "";
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -0.15em;
+  transition: rotate var(--ncss-motion-duration-fast) var(--ncss-motion-easing);
+}
+.ncss-preferences-custom[open] > summary::after {
+  rotate: -135deg;
+  translate: 0 0.15em;
+}
+.ncss-preferences-custom > summary:focus-visible {
+  outline: var(--ncss-focus-ring-width, 2px) solid var(--ncss-color-focus-ring);
+  outline-offset: 2px;
+}
+.ncss-preferences-section {
+  display: grid;
+  gap: 0.5em;
+  margin-block-start: 0.6em;
+}
+.ncss-preferences-section h3 {
+  margin: 0;
+  color: var(--ncss-color-text-muted);
+  font-size: 0.78em;
+  font-weight: var(--ncss-font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+/* In den Gruppen: Beschriftung links, Auswahl rechts (Legend als float, Optionen daneben). */
+.ncss-preferences-section .ncss-preferences-group legend {
+  float: inline-start;
+  inline-size: 5.6em;
+  margin: 0;
+  padding-block-start: 0.45em;
+  padding-inline-end: 0.3em;
+  overflow-wrap: break-word;
+}
+/* Schriften brauchen die ganze Breite: Beschriftung darüber, 2 × 2 darunter. */
+.ncss-preferences-section [data-key="font"] legend {
+  float: none;
+  inline-size: auto;
+  padding-block-start: 0;
+  margin-block-end: 0.35em;
+}
+.ncss-preferences-section .ncss-preferences-options {
+  overflow: hidden;
+}
+.ncss-preferences-section .ncss-preferences-options span {
+  padding-inline: 0.35em;
+}
+.ncss-preferences-section [data-key="font"] .ncss-preferences-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ncss-preferences-section [data-key="font"] .ncss-preferences-options span {
+  white-space: normal;
+  text-align: center;
+}
+/* OpenDyslexic läuft sehr breit - in der halben Spalte etwas kleiner. */
+.ncss-preferences-section [data-font-preview="opendyslexic"] {
+  font-size: 0.8em;
+}
+.ncss-preferences-section .ncss-preferences-hint {
+  clear: both;
+  padding-block-start: 0.3em;
+}
+.ncss-preferences-section .ncss-preferences-switch {
+  font-weight: var(--ncss-font-weight-semibold);
+}
 /* Schalter: echte Checkbox mit role="switch". */
 .ncss-preferences-switch {
   display: flex;

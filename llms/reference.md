@@ -6,7 +6,7 @@ Anleitung für Coding-Agents: `llms/GUIDE.md`.
 
 *English: generated header documentation of every file in `dist/` (comments are German).*
 
-Stand: 1014 Klassen, 25 Custom Elements, 63 data-ncss-Attribute, 233 Tokens.
+Stand: 1022 Klassen, 25 Custom Elements, 63 data-ncss-Attribute, 233 Tokens.
 
 ## Kern (dist/*.css)
 
@@ -2399,7 +2399,7 @@ wie beim Kontrast (colors.css): theme.css setzt die Schrift-Tokens unlayered.
 
 ### `components/preferences.css`
 
-Klassen (11): `.ncss-preferences-actions` `.ncss-preferences-group` `.ncss-preferences-hint` `.ncss-preferences-icon` `.ncss-preferences-intro` `.ncss-preferences-options` `.ncss-preferences-panel` `.ncss-preferences-status` `.ncss-preferences-switch` `.ncss-preferences-title` `.ncss-preferences-toggle`
+Klassen (19): `.ncss-preferences-actions` `.ncss-preferences-adjusted` `.ncss-preferences-change` `.ncss-preferences-custom` `.ncss-preferences-group` `.ncss-preferences-hint` `.ncss-preferences-icon` `.ncss-preferences-intro` `.ncss-preferences-options` `.ncss-preferences-panel` `.ncss-preferences-profile` `.ncss-preferences-profile-icon` `.ncss-preferences-profile-text` `.ncss-preferences-profiles` `.ncss-preferences-section` `.ncss-preferences-status` `.ncss-preferences-switch` `.ncss-preferences-title` `.ncss-preferences-toggle`
 
 ```text
 ncss - <ncss-preferences>: Darstellungs-Einstellungen für Besucher (Layer "components").
@@ -2413,6 +2413,8 @@ Markup (den Rest baut js/preferences.js):
   <ncss-preferences inline></ncss-preferences>          Bedienfeld direkt (z.B. eigene Seite)
   <ncss-preferences settings="theme text links"></ncss-preferences>   nur eine Auswahl
   <ncss-preferences size="lg"></ncss-preferences>       Bedienfeld größer (Default: kompakt)
+  <ncss-preferences tone="formal"></ncss-preferences>   förmliche Anrede (Sie), "informal" = du
+  <ncss-preferences profiles="none"></ncss-preferences> ohne Profile, alle Einstellungen untereinander
   <script src="js/preferences.js" defer></script>
 Wirkung der Einstellungen: colors.css (Farbschema, Kontrast) und reset.css (Bewegung,
 Schriftgröße, Textabstände, Links, Fokus) - diese Datei stylt nur das Bedienfeld.
@@ -5270,7 +5272,7 @@ Gesetzte Attribute (Wirkung in colors.css/reset.css, ohne Wahl gilt das System):
 
 Elemente: `<ncss-preferences>`
 
-Attribute: `inline`, `settings="theme contrast motion text font spacing links focus"`
+Attribute: `inline`, `settings="theme contrast motion text font spacing links focus"`, `profiles="none"`, `tone="formal|informal"`
 
 data-Attribute: `data-ncss-font`, `data-ncss-preferences-fallback`
 
@@ -5293,9 +5295,17 @@ Attribute am Element:
   inline                     Bedienfeld direkt anzeigen statt Button + Popover
   settings="theme contrast motion text font spacing links focus"   Auswahl/Reihenfolge
                              ("font" nur mit components/preferences-fonts.css)
+  profiles="none"            ohne Profile: alle Einstellungen untereinander (Darstellung bis 1.7)
+  tone="formal|informal"     Anrede der Profil-Texte im Deutschen (Default neutral, ohne du/Sie)
   data-label-<schlüssel>="…"  jeden Text überschreiben (Schlüssel siehe TEXTS unten,
                              camelCase als kebab-case: motionHint -> data-label-motion-hint)
 Event (am document): ncss-preferences-change, detail { key, value, prefs }
+
+Profile (Default): "Wie mein Gerät", "Besser sehen", "Leichter lesen", "Ruhige Seite",
+"Mit Tastatur" - eine Radiogruppe, ein Profil setzt mehrere Einstellungen (nur die unter
+settings angebotenen). Unter "Selbst einstellen" (<details>) stehen die Einzelwerte in drei
+Gruppen (Farbe, Text, Bedienung); weicht ein Wert vom Profil ab, heißt es "angepasst".
+Gespeichert wird der Profilname als "profile" in "ncss-prefs".
 
 Bedienung: native Radiogruppen (fieldset/legend, Pfeiltasten) und Checkboxen (Leertaste),
 Änderungen wirken sofort (Live-Vorschau) und werden höflich angesagt (role="status").

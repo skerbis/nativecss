@@ -2040,7 +2040,19 @@
   "components/preferences.css",
   "js/preferences.js"
  ],
+ "ncss-preferences-adjusted": [
+  "components/preferences.css",
+  "js/preferences.js"
+ ],
+ "ncss-preferences-change": [
+  "components/preferences.css",
+  "js/preferences.js"
+ ],
  "ncss-preferences-close": [
+  "js/preferences.js"
+ ],
+ "ncss-preferences-custom": [
+  "components/preferences.css",
   "js/preferences.js"
  ],
  "ncss-preferences-group": [
@@ -2068,7 +2080,27 @@
   "components/preferences.css",
   "js/preferences.js"
  ],
+ "ncss-preferences-profile": [
+  "components/preferences.css",
+  "js/preferences.js"
+ ],
+ "ncss-preferences-profile-icon": [
+  "components/preferences.css",
+  "js/preferences.js"
+ ],
+ "ncss-preferences-profile-text": [
+  "components/preferences.css",
+  "js/preferences.js"
+ ],
+ "ncss-preferences-profiles": [
+  "components/preferences.css",
+  "js/preferences.js"
+ ],
  "ncss-preferences-reset": [
+  "js/preferences.js"
+ ],
+ "ncss-preferences-section": [
+  "components/preferences.css",
   "js/preferences.js"
  ],
  "ncss-preferences-status": [
