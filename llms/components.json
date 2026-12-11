@@ -522,7 +522,8 @@
   "ncss-preferences": {
    "script": "js/preferences.js",
    "css": [
-    "components/preferences.css"
+    "components/preferences.css",
+    "reset.css"
    ],
    "description": "<ncss-preferences>: Darstellungs-Einstellungen für Besucher (siehe components/preferences.css für Markup)",
    "attributes": [

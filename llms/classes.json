@@ -411,7 +411,8 @@
   "components/toolbar.css",
   "helpers/forms.css",
   "js/downloads.js",
-  "js/events.js"
+  "js/events.js",
+  "reset.css"
  ],
  "ncss-btn--danger": [
   "helpers/forms.css"
