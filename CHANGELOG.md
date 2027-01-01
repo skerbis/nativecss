@@ -4,6 +4,13 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+## [1.8.2] - 2027-01-01
+
+### Behoben
+
+- **Off-Canvas-Menü: aktuelle Seite nicht zu sehen.** Nach jedem Seitenaufruf war im Menü auf dem Handy alles zugeklappt, die aktuelle Seite steckte unsichtbar in ihrem Untermenü. `js/nav.js` klappt beim Öffnen des Panels jetzt die Untermenüs mit dem Eintrag `aria-current="page"` auf und holt ihn ins Bild – außer, es ist schon ein Untermenü offen.
+- **Weg zur aktuellen Seite:** Ein Untermenü, das die aktuelle Seite enthält, zeigt sein `<summary>` in der Markenfarbe – auch zugeklappt in der Topbar.
+
 ## [1.8.1] - 2027-01-01
 
 ### Behoben

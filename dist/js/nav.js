@@ -25,6 +25,8 @@
  *    Nav (wie <details name="…">, das ohne Skript dasselbe leistet - dieses Skript deckt
  *    Browser ohne exklusive <details> und Markup ohne name ab). Klick außerhalb schließt
  *    offene Dropdowns, Escape das innerste und gibt den Fokus an dessen <summary> zurück.
+ * 4. Öffnet sich das Off-Canvas-Panel, klappen die Untermenüs mit der aktuellen Seite
+ *    (aria-current="page") auf und der Eintrag rückt ins Bild.
  */
 (function () {
   "use strict";
@@ -144,6 +146,32 @@
     syncExpanded();
     panel.addEventListener("toggle", syncExpanded);
     panel.addEventListener("close", syncExpanded);
+    panel.addEventListener("toggle", function () {
+      if (panel.open) {
+        revealCurrent(panel);
+      }
+    });
+  }
+
+  /* 4. Aktuelle Seite im Off-Canvas-Panel: Beim Öffnen klappen die Untermenüs auf, die den
+     Eintrag mit aria-current="page" enthalten (von außen nach innen), und der Eintrag
+     rückt ins Bild. Sonst ist nach jedem Seitenaufruf alles zugeklappt und die aktuelle
+     Seite nicht zu sehen. Hat jemand schon ein Untermenü geöffnet, bleibt es dabei. */
+  function revealCurrent(panel) {
+    var current = panel.querySelector('a[aria-current="page"]');
+    if (!current || panel.querySelector(".ncss-nav-dropdown[open]")) {
+      return;
+    }
+    var chain = [];
+    for (var d = current.closest(".ncss-nav-dropdown"); d && panel.contains(d); d = d.parentElement.closest(".ncss-nav-dropdown")) {
+      chain.unshift(d);
+    }
+    chain.forEach(function (d) {
+      d.open = true;
+    });
+    if (typeof current.scrollIntoView === "function") {
+      current.scrollIntoView({ block: "nearest" });
+    }
   }
 
   function setup(nav) {

@@ -245,6 +245,12 @@
     0 -0.3px currentColor;
 }
 
+/* Untermenü, das die aktuelle Seite enthält: Markenfarbe am <summary>, damit der Weg zur
+   aktuellen Seite auch zugeklappt (Topbar, Off-Canvas) zu erkennen ist. */
+.ncss-nav-dropdown:has(a[aria-current="page"]) > summary:not([aria-current="page"]) {
+  color: var(--ncss-color-brand-on-soft);
+}
+
 /* Native Summary-Markierung (Dreieck) entfernen, eigenen Chevron per ::after nachbauen -
    funktioniert einheitlich über Browser hinweg (das native Dreieck unterscheidet sich
    sonst zwischen Chrome/Firefox/Safari). */
