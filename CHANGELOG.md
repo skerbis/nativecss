@@ -4,6 +4,13 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+## [1.8.1] - 2027-01-01
+
+### Behoben
+
+- **Aufklapp-Panels gestapelt: Höhe schwankte, Überfahren von oben nach unten zappelte.** Die Höhen der Panels liefen als getrennte Übergänge, die beim Wechsel nicht genau gegengleich waren – die Gruppe wurde kurz bis zu 60px kleiner, die Grenzen wanderten unter dem Zeiger durch und die Seite darunter bewegte sich. Gestapelt wechselt die Höhe jetzt ohne Übergang (Bild-Zoom und Text bleiben animiert); die Gruppe hält ihre Höhe.
+- **Doppelter Abstand zwischen gestapelten Panels.** Der `row-gap` ließ sich aus der Container-Query nicht abschalten (sie kann den Container selbst nicht gestalten) und kam zum durchsichtigen Rand aus 1.7.2 dazu. `.ncss-expand-panels` hat jetzt keinen Zeilenabstand mehr.
+
 ## [1.8.0] - 2027-01-01
 
 ### Neu

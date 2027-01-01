@@ -45,7 +45,10 @@
   container: ncss-expand / inline-size;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ncss-space-2xs);
+  /* Kein Zeilenabstand: nebeneinander bricht nichts um, gestapelt liegt der Abstand als
+     durchsichtiger Rand im Panel (siehe unten). Eine Container-Query kann den Container
+     selbst nicht gestalten, deshalb steht das hier. */
+  gap: 0 var(--ncss-space-2xs);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -202,13 +205,14 @@
 @container ncss-expand (width < 36rem) {
   /* Abstand als durchsichtiger Rand statt gap: so gehört er zum Panel darüber und fängt
      den Hover mit. Mit gap lag zwischen zwei Panels ein Streifen ohne Hover - beim
-     langsamen Überfahren sprang das aktive Panel dort kurz auf und alles zappelte. */
-  .ncss-expand-panels {
-    row-gap: 0;
-  }
+     langsamen Überfahren sprang das aktive Panel dort kurz auf und alles zappelte.
+     Die Höhe wechselt ohne Übergang: getrennte height-Übergänge laufen beim Wechsel nicht
+     genau gegengleich, die Gruppe wurde kurz bis zu 60px kleiner, Grenzen wanderten unter
+     dem Zeiger durch und die Seite darunter bewegte sich. Bild und Text bleiben animiert. */
   .ncss-expand-panel {
     flex: 1 1 100%;
     height: var(--ncss-expand-collapsed);
+    transition: none;
   }
   .ncss-expand-panel:not(:last-child) {
     height: calc(var(--ncss-expand-collapsed) + var(--ncss-space-2xs));
