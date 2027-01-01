@@ -2,7 +2,7 @@
 
 Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
 
-## [Unreleased]
+## [1.9.0] - 2027-01-01
 
 ### Neu
 
