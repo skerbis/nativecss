@@ -25,8 +25,14 @@
  *    Nav (wie <details name="…">, das ohne Skript dasselbe leistet - dieses Skript deckt
  *    Browser ohne exklusive <details> und Markup ohne name ab). Klick außerhalb schließt
  *    offene Dropdowns, Escape das innerste und gibt den Fokus an dessen <summary> zurück.
- * 4. Öffnet sich das Off-Canvas-Panel, klappen die Untermenüs mit der aktuellen Seite
- *    (aria-current="page") auf und der Eintrag rückt ins Bild.
+ * 4. Öffnet sich das Off-Canvas-Panel, klappen die Untermenüs und Zweige mit der aktuellen
+ *    Seite (aria-current="page") auf und der Eintrag rückt ins Bild. Spalten eines
+ *    Mega-Menüs (.ncss-nav-mega-col > details, in der Zeile immer offen) klappen dabei zu,
+ *    außer der mit der aktuellen Seite; schließt das Panel, sind sie wieder offen.
+ * 5. Untermenü in der Zeile: beim Öffnen misst das Skript die Oberkante des Panels
+ *    (--ncss-nav-submenu-top, begrenzt die Höhe auf den Platz bis zum Fensterrand, das
+ *    Panel scrollt darin; beim Scrollen und bei Größenänderung erneut) und setzt data-ncss-nav-end am <details>, wenn das Panel über
+ *    den rechten Fensterrand ragen würde.
  */
 (function () {
   "use strict";
@@ -48,12 +54,45 @@
     }
   });
 
+  /* 5. Panel in der Zeile: Höhe bis zum Fensterrand, an der Endkante, wenn es rechts
+     überstehen würde. Im Kompakt-Modus ist das Untermenü statisch - nichts zu tun. */
+  function placeSubmenu(details) {
+    var menu = details.querySelector(":scope > .ncss-nav-submenu");
+    if (!menu || getComputedStyle(menu).position === "static") {
+      return;
+    }
+    details.removeAttribute("data-ncss-nav-end");
+    var top = Math.max(0, menu.getBoundingClientRect().top);
+    menu.style.setProperty("--ncss-nav-submenu-top", Math.round(top) + "px");
+    var box = menu.getBoundingClientRect();
+    var width = document.documentElement.clientWidth;
+    if (box.right > width - 4 && getComputedStyle(details).direction !== "rtl") {
+      details.setAttribute("data-ncss-nav-end", "");
+    }
+  }
+
+  /* Beim Scrollen und bei Größenänderung die Höhe des offenen Panels nachführen. */
+  var placing = false;
+  function replaceOpen() {
+    if (placing) {
+      return;
+    }
+    placing = true;
+    requestAnimationFrame(function () {
+      placing = false;
+      document.querySelectorAll(".ncss-nav-dropdown[open]").forEach(placeSubmenu);
+    });
+  }
+  window.addEventListener("scroll", replaceOpen, { passive: true });
+  window.addEventListener("resize", replaceOpen, { passive: true });
+
   /* 3. Nur ein Untermenü offen. "toggle" bubbelt nicht - Capture-Phase am document. */
   document.addEventListener("toggle", function (event) {
     var opened = event.target;
     if (!(opened instanceof HTMLDetailsElement) || !opened.open || !opened.classList.contains("ncss-nav-dropdown")) {
       return;
     }
+    placeSubmenu(opened);
     var nav = opened.closest(".ncss-nav") || document;
     nav.querySelectorAll(".ncss-nav-dropdown[open]").forEach(function (d) {
       /* verschachtelte Dropdowns: das umgebende bleibt offen */
@@ -148,8 +187,22 @@
     panel.addEventListener("close", syncExpanded);
     panel.addEventListener("toggle", function () {
       if (panel.open) {
+        foldMegaColumns(panel, true);
         revealCurrent(panel);
+      } else {
+        foldMegaColumns(panel, false);
       }
+    });
+    panel.addEventListener("close", function () {
+      foldMegaColumns(panel, false);
+    });
+  }
+
+  /* 4. Mega-Spalten im Panel: zu, außer der mit der aktuellen Seite (fold = true); beim
+     Schließen wieder offen, damit die Zeile alle Spalten zeigt. */
+  function foldMegaColumns(panel, fold) {
+    panel.querySelectorAll(".ncss-nav-mega-col > details").forEach(function (d) {
+      d.open = !fold || !!d.querySelector('a[aria-current="page"]');
     });
   }
 
@@ -162,8 +215,9 @@
     if (!current || panel.querySelector(".ncss-nav-dropdown[open]")) {
       return;
     }
+    /* alle <details> auf dem Weg: Dropdowns und Zweige (.ncss-nav-branch) */
     var chain = [];
-    for (var d = current.closest(".ncss-nav-dropdown"); d && panel.contains(d); d = d.parentElement.closest(".ncss-nav-dropdown")) {
+    for (var d = current.closest("details"); d && panel.contains(d); d = d.parentElement.closest("details")) {
       chain.unshift(d);
     }
     chain.forEach(function (d) {

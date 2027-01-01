@@ -4,6 +4,17 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+### Neu
+
+- **Navigation mit vielen Seiten: Zweige, die sich auf jeder Ebene auf- und zuklappen lassen (`.ncss-nav-branch`).** Der Punkt bleibt ein Link, daneben klappt ein eigenes `<summary>` die Unterseiten auf – natives `<details>`, ohne JavaScript, beliebig tief. Für Seitenleisten (`.ncss-nav--tree`), das Off-Canvas-Menü und Dropdown-Listen. Den Zweig der aktuellen Seite gibt der Server mit `open` aus, zugeklappt zeigt der Schalter den Weg in der Markenfarbe.
+- **Mega-Menü über die ganze Breite (`.ncss-nav-dropdown--mega`).** Das Panel spannt über die Kopfleiste (`.ncss-topbar-inner` bzw. `.ncss-nav-container`), die Spalten teilen sich die Breite (Mindestbreite `--ncss-nav-mega-col`). Spaltenüberschriften als Link (`a.ncss-nav-mega-heading`), lange Spalten enden in der Zeile mit `.ncss-nav-mega-more` („Alle 21 anzeigen“), die übrigen Einträge (`.ncss-nav-mega-overflow`) stehen nur im Off-Canvas-Menü. Dort wird dasselbe Markup zum Akkordeon: `js/nav.js` klappt beim Öffnen alle Spalten außer der mit der aktuellen Seite zu. `.ncss-nav-mega-intro` für eine Zeile über die ganze Breite.
+
+### Behoben
+
+- **Dropdown zu schmal, Wörter getrennt.** Ein Untermenü in der Zeile ist jetzt so breit wie sein Inhalt (12rem bis 22rem, `--ncss-nav-submenu-min`/`--ncss-nav-submenu-max`); Wörter werden nicht mehr mitten im Wort umbrochen.
+- **Ende einer langen Liste unter fixierter Kopfleiste nicht erreichbar.** Das Untermenü ist nie höher als der Platz bis zum Fensterrand und scrollt in sich (`overscroll-behavior: contain`). `js/nav.js` misst dafür die Oberkante beim Öffnen, Scrollen und bei Größenänderung (`--ncss-nav-submenu-top`, ohne Script 8rem, mindestens `--ncss-nav-submenu-min-h`). Ragt das Panel rechts über den Fensterrand, schließt es an der Endkante des Punkts ab (`data-ncss-nav-end`).
+- **Off-Canvas-Menü: aktuelle Seite in Zweigen.** Beim Öffnen klappen jetzt alle `<details>` auf dem Weg zur aktuellen Seite auf, nicht nur Dropdowns.
+
 ## [1.8.2] - 2027-01-01
 
 ### Behoben

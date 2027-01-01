@@ -13,6 +13,12 @@
     min-width: 16rem;
     max-width: 100%;
   }
+  .demo-nav-box {
+    border: 1px solid var(--ncss-color-border);
+    border-radius: var(--ncss-radius-md);
+    padding: var(--ncss-space-2xs) var(--ncss-space-sm);
+    min-block-size: 3rem;
+  }
   .demo-tree-nav {
     max-width: 16rem;
     border: 1px solid var(--ncss-color-border);
@@ -129,6 +135,108 @@
       </div>
     </nav>
     <p class="ncss-text-sm ncss-text-muted">In compact mode (off-canvas, see below) the mega column view automatically turns into a stacked list - just like the regular dropdown.</p>
+  </section>
+
+  <!-- Mega menu across the full width -->
+  <section id="mega-full" class="ncss-stack">
+    <h2 class="demo-section-title">Mega menu across the full width</h2>
+    <p class="ncss-text-muted ncss-text-sm">For large menus: <code>.ncss-nav-dropdown--mega</code> on the <code>&lt;details&gt;</code> makes the panel span the whole header bar (<code>.ncss-topbar-inner</code> or <code>.ncss-nav-container</code>). Each column is a branch with a link as its heading. Entries with <code>.ncss-nav-mega-overflow</code> only show in the off-canvas menu; in the row the column ends with <code>.ncss-nav-mega-more</code> (“Show all …”). In compact mode the same markup becomes an accordion; <code>js/nav.js</code> collapses every column there except the one with the current page.</p>
+    <div class="ncss-nav-container demo-nav-box">
+    <nav class="ncss-nav" data-ncss-nav-fit="24">
+      <div class="ncss-nav-panel">
+        <ul class="ncss-nav-list">
+          <li class="ncss-nav-item"><a href="#mega-full">Home</a></li>
+          <li class="ncss-nav-item">
+            <details class="ncss-nav-dropdown ncss-nav-dropdown--mega" name="demo-mega">
+              <summary>Docs</summary>
+              <ul class="ncss-nav-submenu ncss-nav-submenu--mega" role="list">
+                <li class="ncss-nav-mega-col">
+                  <a class="ncss-nav-mega-heading" href="#mega-full">Overview: Docs</a>
+                  <ul class="ncss-nav-branch-list" role="list"><li><a href="#mega-full">FAQ</a></li><li><a href="#mega-full">Glossary</a></li></ul>
+                </li>
+                <li class="ncss-nav-mega-col ncss-nav-branch">
+                  <a class="ncss-nav-mega-heading" href="#mega-full">Manual</a>
+                  <details open><summary><span class="ncss-visually-hidden">Subpages: Manual</span></summary>
+                    <ul class="ncss-nav-branch-list" role="list"><li><a href="#mega-full">Chapter 1</a></li><li><a href="#mega-full">Chapter 2</a></li><li><a href="#mega-full">Chapter 3</a></li><li><a href="#mega-full">Chapter 4</a></li><li><a href="#mega-full">Chapter 5</a></li><li><a href="#mega-full">Chapter 6</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 7</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 8</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 9</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 10</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 11</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 12</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 13</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 14</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 15</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 16</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 17</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 18</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 19</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 20</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Chapter 21</a></li><li class="ncss-nav-mega-more"><a href="#mega-full">Show all 21 <span aria-hidden="true">→</span></a></li></ul>
+                  </details>
+                </li>
+                <li class="ncss-nav-mega-col ncss-nav-branch">
+                  <a class="ncss-nav-mega-heading" href="#mega-full">Tutorials</a>
+                  <details open><summary><span class="ncss-visually-hidden">Subpages: Tutorials</span></summary>
+                    <ul class="ncss-nav-branch-list" role="list"><li><a href="#mega-full">Tutorial 1</a></li><li><a href="#mega-full">Tutorial 2</a></li><li><a href="#mega-full">Tutorial 3</a></li><li><a href="#mega-full">Tutorial 4</a></li><li><a href="#mega-full">Tutorial 5</a></li><li><a href="#mega-full">Tutorial 6</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Tutorial 7</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Tutorial 8</a></li><li class="ncss-nav-mega-overflow"><a href="#mega-full">Tutorial 9</a></li><li class="ncss-nav-mega-more"><a href="#mega-full">Show all 9 <span aria-hidden="true">→</span></a></li></ul>
+                  </details>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li class="ncss-nav-item"><a href="#mega-full">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    </div>
+  </section>
+
+  <!-- Long dropdown list -->
+  <section id="list-long" class="ncss-stack">
+    <h2 class="demo-section-title">Long list: scrolls within the window</h2>
+    <p class="ncss-text-muted ncss-text-sm">A normal dropdown is as wide as its content (12rem to 22rem, <code>--ncss-nav-submenu-min</code>/<code>--ncss-nav-submenu-max</code>) and never taller than the space down to the window edge – even below a fixed header the end stays reachable, the panel scrolls within itself. <code>js/nav.js</code> measures the top edge when opening (<code>--ncss-nav-submenu-top</code>) and aligns the panel to the end edge of the item when it would stick out on the right. Words are not hyphenated.</p>
+    <nav class="ncss-nav">
+      <div class="ncss-nav-panel">
+        <ul class="ncss-nav-list">
+          <li class="ncss-nav-item"><a href="#list-long">Home</a></li>
+          <li class="ncss-nav-item">
+            <details class="ncss-nav-dropdown" name="demo-list">
+              <summary>Pages</summary>
+              <ul class="ncss-nav-submenu" role="list"><li><a href="#list-long">Page with a longer title 1</a></li><li><a href="#list-long">Page with a longer title 2</a></li><li><a href="#list-long">Page with a longer title 3</a></li><li><a href="#list-long">Page with a longer title 4</a></li><li><a href="#list-long">Page with a longer title 5</a></li><li><a href="#list-long">Page with a longer title 6</a></li><li><a href="#list-long">Page with a longer title 7</a></li><li><a href="#list-long">Page with a longer title 8</a></li><li><a href="#list-long">Page with a longer title 9</a></li><li><a href="#list-long">Page with a longer title 10</a></li><li><a href="#list-long">Page with a longer title 11</a></li><li><a href="#list-long">Page with a longer title 12</a></li><li><a href="#list-long">Page with a longer title 13</a></li><li><a href="#list-long">Page with a longer title 14</a></li><li><a href="#list-long">Page with a longer title 15</a></li><li><a href="#list-long">Page with a longer title 16</a></li><li><a href="#list-long">Page with a longer title 17</a></li><li><a href="#list-long">Page with a longer title 18</a></li><li><a href="#list-long">Page with a longer title 19</a></li><li><a href="#list-long">Page with a longer title 20</a></li><li><a href="#list-long">Page with a longer title 21</a></li><li><a href="#list-long">Page with a longer title 22</a></li><li><a href="#list-long">Page with a longer title 23</a></li><li><a href="#list-long">Page with a longer title 24</a></li></ul>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </section>
+
+  <!-- Accordion tree -->
+  <section id="accordion" class="ncss-stack">
+    <h2 class="demo-section-title">Accordion: every level expands and collapses</h2>
+    <p class="ncss-text-muted ncss-text-sm">For deep trees (sidebar, off-canvas menu, dropdown list): <code>.ncss-nav-branch</code> on the <code>&lt;li&gt;</code>. The link stays a link, a separate <code>&lt;summary&gt;</code> next to it expands the subpages – native <code>&lt;details&gt;</code>, no JavaScript, any depth. The server outputs the branch of the current page with <code>open</code>; the toggle needs a name for screen readers (<code>.ncss-visually-hidden</code>).</p>
+    <nav class="ncss-nav ncss-nav--tree demo-tree-nav">
+      <ul class="ncss-nav-list">
+        <li class="ncss-nav-item"><a href="#accordion">Introduction</a></li>
+        <li class="ncss-nav-item ncss-nav-branch">
+          <a href="#accordion">Components</a>
+          <details open><summary><span class="ncss-visually-hidden">Subpages: Components</span></summary>
+            <ul class="ncss-nav-branch-list" role="list">
+              <li><a href="#accordion">Card</a></li>
+              <li class="ncss-nav-branch">
+                <a href="#accordion">Forms</a>
+                <details open><summary><span class="ncss-visually-hidden">Subpages: Forms</span></summary>
+                  <ul class="ncss-nav-branch-list" role="list">
+                    <li class="ncss-nav-branch">
+                      <a href="#accordion">Inputs</a>
+                      <details open><summary><span class="ncss-visually-hidden">Subpages: Inputs</span></summary>
+                        <ul class="ncss-nav-branch-list" role="list">
+                          <li><a href="#accordion" aria-current="page">Text</a></li>
+                          <li><a href="#accordion">Choice</a></li>
+                        </ul>
+                      </details>
+                    </li>
+                    <li><a href="#accordion">Switch</a></li>
+                  </ul>
+                </details>
+              </li>
+              <li><a href="#accordion">Modal</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="ncss-nav-item ncss-nav-branch">
+          <a href="#accordion">Docs</a>
+          <details><summary><span class="ncss-visually-hidden">Subpages: Docs</span></summary>
+            <ul class="ncss-nav-branch-list" role="list"><li><a href="#accordion">Chapter 1</a></li><li><a href="#accordion">Chapter 2</a></li><li><a href="#accordion">Chapter 3</a></li><li><a href="#accordion">Chapter 4</a></li><li><a href="#accordion">Chapter 5</a></li><li><a href="#accordion">Chapter 6</a></li><li><a href="#accordion">Chapter 7</a></li><li><a href="#accordion">Chapter 8</a></li><li><a href="#accordion">Chapter 9</a></li><li><a href="#accordion">Chapter 10</a></li><li><a href="#accordion">Chapter 11</a></li><li><a href="#accordion">Chapter 12</a></li></ul>
+          </details>
+        </li>
+        <li class="ncss-nav-item"><a href="#accordion">Changelog</a></li>
+      </ul>
+    </nav>
   </section>
 
   <!-- Tree-Navigation -->

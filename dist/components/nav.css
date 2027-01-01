@@ -344,23 +344,51 @@
 .ncss-nav-dropdown {
   position: relative;
 }
-/* Kompakt (im Panel): eingerückt im Fluss, ohne Fläche/Rahmen/Schatten. */
+/* Kompakt (im Panel): eingerückt im Fluss, ohne Fläche/Rahmen/Schatten.
+   Zeile: so breit wie der Inhalt (12rem bis 22rem, anpassbar über --ncss-nav-submenu-min
+   und --ncss-nav-submenu-max), nie höher als der Platz bis zum unteren Fensterrand und
+   darin scrollbar - sonst war das Ende einer langen Liste unter einer fixierten Kopfleiste
+   nicht erreichbar (das Panel scrollt nicht mit der Seite). js/nav.js misst beim Öffnen die
+   Oberkante des Panels (--ncss-nav-submenu-top, auch beim Scrollen), ohne Script gelten
+   8rem; mindestens aber --ncss-nav-submenu-min-h (14rem), damit ein Panel weit unten im
+   Fenster (Navigation im Inhalt, nicht fixiert) nicht winzig wird. Wörter werden
+   nicht getrennt ("Veröffentliche-n"); nur ein einzelnes Wort, das allein nicht passt, bricht. */
 .ncss-nav > .ncss-nav-panel .ncss-nav-dropdown > .ncss-nav-submenu {
   --_ncss-nav-pos: var(--ncss-nav-compact) static;
   --_ncss-nav-none: var(--ncss-nav-compact) none;
   --_ncss-nav-bg: var(--ncss-nav-compact) transparent;
   --_ncss-nav-pis: var(--ncss-nav-compact) var(--ncss-space-md);
+  --_ncss-nav-w: var(--ncss-nav-compact) auto;
+  --_ncss-nav-minw: var(--ncss-nav-compact) 0;
+  --_ncss-nav-maxw: var(--ncss-nav-compact) none;
+  --_ncss-nav-maxh: var(--ncss-nav-compact) none;
+  --_ncss-nav-ovy: var(--ncss-nav-compact) visible;
   position: var(--_ncss-nav-pos, absolute);
   inset-inline-start: 0;
-  min-width: 12rem;
+  inline-size: var(--_ncss-nav-w, max-content);
+  min-inline-size: var(--_ncss-nav-minw, var(--ncss-nav-submenu-min, 12rem));
+  max-inline-size: var(--_ncss-nav-maxw, min(var(--ncss-nav-submenu-max, 22rem), 100vw - 2 * var(--ncss-space-sm)));
+  max-block-size: var(--_ncss-nav-maxh, max(var(--ncss-nav-submenu-min-h, 14rem), calc(100dvh - var(--ncss-nav-submenu-top, 8rem) - var(--ncss-space-sm))));
+  overflow-y: var(--_ncss-nav-ovy, auto);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   background-color: var(--_ncss-nav-bg, var(--ncss-color-surface));
   border: var(--_ncss-nav-none, var(--ncss-border-width) solid var(--ncss-color-border));
   border-radius: var(--ncss-radius-md);
   box-shadow: var(--_ncss-nav-none, var(--ncss-shadow-md));
   z-index: 20;
 }
+.ncss-nav-submenu {
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
 .ncss-nav > .ncss-nav-panel .ncss-nav-submenu {
   padding-inline-start: var(--_ncss-nav-pis, var(--ncss-space-2xs));
+}
+/* Ragt das Panel über den rechten Fensterrand (letzter Punkt der Zeile), setzt js/nav.js
+   data-ncss-nav-end: das Panel schließt dann an der Endkante des Punkts ab. */
+.ncss-nav-dropdown[data-ncss-nav-end] > .ncss-nav-submenu {
+  inset-inline: auto 0;
 }
 
 /* Verschachteltes Dropdown (Untermenü-in-Untermenü): schwebt zur SEITE statt darunter,
@@ -368,20 +396,138 @@
    ist bereits position:relative (oben) - reicht als Bezugsrahmen, kein weiterer Wrapper
    nötig. Opt-in per Klasse statt automatisch ab Verschachtelungstiefe 2, weil die
    Top-Level-Positionierung (direkt oben) bewusst unverändert bleiben soll, wenn sie
-   tatsächlich gewünscht ist (z.B. eine sehr flache zweite Ebene). */
+   tatsächlich gewünscht ist (z.B. eine sehr flache zweite Ebene). Das äußere Panel darf
+   dann nicht scrollen (overflow würde das seitliche Panel abschneiden). */
 .ncss-nav > .ncss-nav-panel .ncss-nav-dropdown--nested > .ncss-nav-submenu {
   inset-inline-start: 100%;
   inset-block-start: 0;
+}
+.ncss-nav > .ncss-nav-panel .ncss-nav-dropdown > .ncss-nav-submenu:has(.ncss-nav-dropdown--nested) {
+  max-block-size: none;
+  overflow: visible;
+}
+
+/* --- Zweig: Link UND Auf-/Zuklappen (Akkordeon, beliebig tief) -------------------------
+   Für Menüs mit vielen Seiten: jeder Punkt mit Unterseiten bleibt ein echter Link, daneben
+   klappt ein eigenes <summary> (natives <details>, aria-expanded kommt vom Browser) die
+   Unterseiten auf - auf jeder Ebene, ohne JavaScript. Der Zweig der aktuellen Seite wird
+   serverseitig mit `open` ausgegeben, alle anderen sind zu. Funktioniert in Untermenüs
+   (Dropdown-Liste), im Off-Canvas-Panel, in .ncss-nav--tree und in der Mega-Spalte.
+   Das <summary> liegt absolut oben am Ende der Zeile, der Link bekommt dafür Platz.
+   Markup:
+   <li class="ncss-nav-branch">
+     <a href="/handbuch">Handbuch</a>
+     <details open>
+       <summary><span class="ncss-visually-hidden">Unterseiten: Handbuch</span></summary>
+       <ul class="ncss-nav-branch-list">
+         <li><a href="/handbuch/a">Kapitel A</a></li>
+         <li class="ncss-nav-branch"> ... (nächste Ebene, gleiches Muster) </li>
+       </ul>
+     </details>
+   </li>
+   Höhe des Schalters = Höhe einer Link-Zeile: --ncss-nav-branch-h (Standard 1lh plus
+   Innenabstand der Links), Breite --ncss-nav-branch-toggle. */
+.ncss-nav-branch {
+  position: relative;
+}
+.ncss-nav-branch > a {
+  padding-inline-end: calc(var(--ncss-nav-branch-toggle, 2.25rem) + var(--ncss-space-3xs));
+}
+.ncss-nav-item.ncss-nav-branch > a:not(.ncss-btn) {
+  padding-inline-end: calc(var(--ncss-nav-branch-toggle, 2.25rem) + var(--ncss-space-3xs));
+}
+.ncss-nav-branch > details {
+  margin: 0;
+}
+.ncss-nav-branch > details > summary {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--ncss-nav-branch-toggle, 2.25rem);
+  block-size: var(--ncss-nav-branch-h, calc(1lh + 2 * var(--ncss-space-2xs)));
+  padding: 0;
+  border-radius: var(--ncss-radius-sm);
+  color: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+.ncss-nav-branch > details > summary::-webkit-details-marker {
+  display: none;
+}
+.ncss-nav-branch > details > summary::after {
+  content: "";
+  inline-size: 0.45em;
+  block-size: 0.45em;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -0.15em;
+  transition: rotate var(--ncss-motion-duration) var(--ncss-motion-easing);
+}
+.ncss-nav-branch > details[open] > summary::after {
+  rotate: 225deg;
+  translate: 0 0.15em;
+}
+.ncss-nav-branch > details > summary:focus-visible {
+  background-color: var(--ncss-color-bg-subtle);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ncss-nav-branch > details > summary:hover {
+    background-color: var(--ncss-color-bg-subtle);
+  }
+}
+/* Weg zur aktuellen Seite: auch zugeklappt in der Markenfarbe. */
+.ncss-nav-branch > details:has(a[aria-current="page"]) > summary {
+  color: var(--ncss-color-brand-on-soft);
+}
+.ncss-nav-branch-list {
+  list-style: none;
+  margin: 0 0 var(--ncss-space-3xs) var(--ncss-space-xs);
+  padding: 0 0 0 var(--ncss-space-2xs);
+  border-inline-start: var(--ncss-border-width) solid color-mix(in oklch, currentColor 18%, transparent);
+  font-size: 0.96em;
+}
+.ncss-nav-branch-list li + li {
+  margin-block-start: var(--ncss-space-3xs);
+}
+.ncss-nav-branch-list a {
+  display: block;
+  padding: var(--ncss-space-2xs) var(--ncss-space-xs);
+  border-radius: var(--ncss-radius-sm);
+  color: var(--ncss-color-text);
+  text-decoration: none;
+}
+.ncss-nav-branch-list .ncss-nav-branch > a {
+  padding-inline-end: calc(var(--ncss-nav-branch-toggle, 2.25rem) + var(--ncss-space-3xs));
+}
+.ncss-nav-branch-list a:focus-visible {
+  background-color: var(--ncss-color-bg-subtle);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ncss-nav-branch-list a:hover {
+    background-color: var(--ncss-color-bg-subtle);
+  }
+}
+.ncss-nav-branch-list a[aria-current="page"] {
+  background-color: var(--ncss-color-brand-100);
+  color: var(--ncss-color-brand-on-soft);
+  text-shadow:
+    0.3px 0 currentColor,
+    -0.3px 0 currentColor,
+    0 0.3px currentColor,
+    0 -0.3px currentColor;
 }
 
 /* --- Variante: Mega-Menü -----------------------------------------------------------------
    Dieselbe <details>/<summary>-Mechanik wie ein normales Dropdown oben - nur der Inhalt ist
    ein mehrspaltiges Grid statt einer einzelnen Liste. .ncss-nav-submenu bleibt die äußere
    Klasse (liefert Position/Fläche/Schatten, siehe oben) - --mega schaltet nur Breite/Layout
-   um. .ncss-nav-mega-col ist bewusst ein einfacher <div>-Container: die eigentlichen Links
-   darin sind normale <ul><li><a>, die schon per ".ncss-nav-submenu a"-Nachfahren-Selektor
-   oben mitgestylt werden (kein Duplikat nötig).
-   Markup:
+   um. .ncss-nav-mega-col ist ein einfacher Container (<div> oder <li>): die Links darin
+   sind normale <ul><li><a>, die schon per ".ncss-nav-submenu a"-Nachfahren-Selektor oben
+   mitgestylt werden (kein Duplikat nötig).
+   Markup (kompakt, unter dem Punkt):
    <details class="ncss-nav-dropdown">
      <summary>Komponenten</summary>
      <div class="ncss-nav-submenu ncss-nav-submenu--mega">
@@ -391,11 +537,43 @@
        </div>
        <div class="ncss-nav-mega-col"> ... </div>
      </div>
+   </details>
+
+   Volle Breite für große Menüs (.ncss-nav-dropdown--mega am <details>): das Panel spannt
+   über die ganze Kopfleiste (.ncss-topbar-inner bzw. .ncss-nav-container), die Spalten
+   füllen sie (Mindestbreite --ncss-nav-mega-col, Standard 13rem). Jede Spalte ist ein
+   Zweig: Überschrift als Link, darunter die Unterseiten. In der Zeile sind die Spalten
+   immer offen (Schalter ausgeblendet); im Off-Canvas-Panel wird dasselbe Markup zum
+   Akkordeon - js/nav.js klappt beim Öffnen alle Spalten außer der mit der aktuellen Seite
+   zu (ohne Script bleiben sie offen). Lange Spalten: Einträge mit
+   .ncss-nav-mega-overflow sind nur im Panel zu sehen, in der Zeile steht stattdessen der
+   Link .ncss-nav-mega-more ("Alle 21 anzeigen") - die Grenze setzt das Markup.
+   <details class="ncss-nav-dropdown ncss-nav-dropdown--mega" name="nav">
+     <summary>Doku</summary>
+     <ul class="ncss-nav-submenu ncss-nav-submenu--mega" role="list">
+       <li class="ncss-nav-mega-col">
+         <a class="ncss-nav-mega-heading" href="/doku">Übersicht: Doku</a>
+         <ul class="ncss-nav-branch-list"><li><a href="/doku/faq">FAQ</a></li></ul>
+       </li>
+       <li class="ncss-nav-mega-col ncss-nav-branch">
+         <a class="ncss-nav-mega-heading" href="/doku/handbuch">Handbuch</a>
+         <details open>
+           <summary><span class="ncss-visually-hidden">Unterseiten: Handbuch</span></summary>
+           <ul class="ncss-nav-branch-list">
+             <li><a href="/doku/handbuch/1">Kapitel 1</a></li>
+             <li class="ncss-nav-mega-overflow"><a href="/doku/handbuch/9">Kapitel 9</a></li>
+             <li class="ncss-nav-mega-more"><a href="/doku/handbuch">Alle 21 anzeigen</a></li>
+           </ul>
+         </details>
+       </li>
+     </ul>
    </details> */
-/* Kompakt: gestapelt statt mehrspaltig (Werte nach dem Komma = Zeile). */
+/* Kompakt: gestapelt statt mehrspaltig (Werte nach dem Komma = Zeile). Selektor so
+   spezifisch wie die allgemeine Panel-Regel oben, steht danach und gewinnt. */
+.ncss-nav > .ncss-nav-panel .ncss-nav-dropdown > .ncss-nav-submenu--mega,
 .ncss-nav > .ncss-nav-panel .ncss-nav-submenu--mega {
   --_ncss-nav-d: var(--ncss-nav-compact) flex;
-  --_ncss-nav-gap: var(--ncss-nav-compact) var(--ncss-space-sm);
+  --_ncss-nav-gap: var(--ncss-nav-compact) var(--ncss-space-3xs);
   --_ncss-nav-w: var(--ncss-nav-compact) auto;
   --_ncss-nav-minw: var(--ncss-nav-compact) 0;
   --_ncss-nav-maxw: var(--ncss-nav-compact) none;
@@ -404,15 +582,21 @@
   flex-direction: column;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: var(--_ncss-nav-gap, var(--ncss-space-md));
-  width: var(--_ncss-nav-w, max-content);
-  min-width: var(--_ncss-nav-minw, 28rem);
+  inline-size: var(--_ncss-nav-w, max-content);
+  min-inline-size: var(--_ncss-nav-minw, 28rem);
   /* Bekannter Kompromiss: kein automatisches "an den Viewport-Rand andocken" ohne JS/CSS-
      Anchor-Positioning (Stand jetzt noch nicht breit genug Baseline für einen verlässlichen
      Default) - max-width verhindert wenigstens Überlaufen über den Viewport hinaus, an sehr
-     schmalen Fenstern kann der Trigger dann nicht mehr zentriert unter dem Menü liegen. */
-  max-width: var(--_ncss-nav-maxw, min(48rem, calc(100vw - 2 * var(--ncss-space-md))));
+     schmalen Fenstern kann der Trigger dann nicht mehr zentriert unter dem Menü liegen.
+     Für volle Breite: .ncss-nav-dropdown--mega (unten). */
+  max-inline-size: var(--_ncss-nav-maxw, min(48rem, calc(100vw - 2 * var(--ncss-space-md))));
   padding: var(--_ncss-nav-pad, var(--ncss-space-sm));
   padding-inline-start: var(--_ncss-nav-pis, var(--ncss-space-sm));
+  list-style: none;
+}
+.ncss-nav-submenu--mega > li + li {
+  --_ncss-nav-mt: var(--ncss-nav-compact) var(--ncss-space-3xs);
+  margin-block-start: var(--_ncss-nav-mt, 0);
 }
 .ncss-nav-mega-col ul {
   list-style: none;
@@ -425,6 +609,102 @@
   font-weight: var(--ncss-font-weight-semibold);
   color: var(--ncss-color-text-muted);
   margin-block-end: var(--ncss-space-2xs);
+}
+/* Überschrift als Link (Zweig-Spalte): Zeile = kräftige Spaltenüberschrift mit Linie,
+   kompakt = normaler Menüeintrag. */
+.ncss-nav-submenu a.ncss-nav-mega-heading {
+  --_ncss-nav-hfs: var(--ncss-nav-compact) 1em;
+  --_ncss-nav-hfw: var(--ncss-nav-compact) var(--ncss-font-weight-normal, 400);
+  --_ncss-nav-hmb: var(--ncss-nav-compact) 0;
+  --_ncss-nav-hbb: var(--ncss-nav-compact) 0;
+  font-size: var(--_ncss-nav-hfs, var(--ncss-font-size-md));
+  font-weight: var(--_ncss-nav-hfw, var(--ncss-font-weight-semibold));
+  color: var(--ncss-color-text);
+  margin-block-end: var(--_ncss-nav-hmb, var(--ncss-space-2xs));
+  border-block-end: var(--_ncss-nav-hbb, var(--ncss-border-width) solid var(--ncss-color-border));
+  border-end-start-radius: var(--_ncss-nav-hbb, 0);
+  border-end-end-radius: var(--_ncss-nav-hbb, 0);
+}
+.ncss-nav-submenu a.ncss-nav-mega-heading[aria-current="page"] {
+  color: var(--ncss-color-brand-on-soft);
+}
+/* In der Mega-Spalte keine Einrückung mit Linie - die Überschrift ordnet schon zu. */
+.ncss-nav-mega-col > details > .ncss-nav-branch-list,
+.ncss-nav-mega-col > .ncss-nav-branch-list {
+  --_ncss-nav-bl: var(--ncss-nav-compact) var(--ncss-border-width) solid color-mix(in oklch, currentColor 18%, transparent);
+  --_ncss-nav-bm: var(--ncss-nav-compact) 0 0 var(--ncss-space-3xs) var(--ncss-space-xs);
+  --_ncss-nav-bp: var(--ncss-nav-compact) 0 0 0 var(--ncss-space-2xs);
+  border-inline-start: var(--_ncss-nav-bl, 0);
+  margin: var(--_ncss-nav-bm, 0);
+  padding: var(--_ncss-nav-bp, 0);
+  font-size: inherit;
+}
+/* Zeile: Einträge der Spalten dichter (kompakt: normale Menüzeilen). */
+.ncss-nav-mega-col {
+  --_ncss-nav-pb: var(--ncss-nav-compact) var(--ncss-space-2xs);
+  --_ncss-nav-li: var(--ncss-nav-compact) var(--ncss-space-3xs);
+  --ncss-nav-branch-h: calc(1lh + 2 * var(--_ncss-nav-pb, var(--ncss-space-3xs)));
+}
+.ncss-nav-mega-col .ncss-nav-branch-list a {
+  padding-block: var(--_ncss-nav-pb, var(--ncss-space-3xs));
+}
+.ncss-nav-mega-col .ncss-nav-branch-list li + li {
+  margin-block-start: var(--_ncss-nav-li, 0);
+}
+/* Spalte über die ganze Breite (z.B. nur "Übersicht", wenn es keine Seiten ohne
+   Unterseiten gibt). */
+.ncss-nav-mega-intro {
+  grid-column: 1 / -1;
+}
+.ncss-nav-mega-col.ncss-nav-branch > details > summary {
+  --_ncss-nav-sd: var(--ncss-nav-compact) grid;
+  display: var(--_ncss-nav-sd, none);
+}
+.ncss-nav-mega-overflow {
+  --_ncss-nav-od: var(--ncss-nav-compact) block;
+  display: var(--_ncss-nav-od, none);
+}
+.ncss-nav-mega-more {
+  --_ncss-nav-md: var(--ncss-nav-compact) none;
+  display: var(--_ncss-nav-md, block);
+}
+.ncss-nav-submenu .ncss-nav-mega-more a {
+  color: var(--ncss-color-link, var(--ncss-color-brand-on-soft));
+  font-size: var(--ncss-font-size-sm);
+  font-weight: var(--ncss-font-weight-semibold);
+}
+/* Volle Breite: Bezugsrahmen ist die Kopfleiste, nicht der Punkt. */
+.ncss-nav-dropdown--mega {
+  position: static;
+}
+:is(.ncss-topbar-inner, .ncss-nav-container):has(.ncss-nav-dropdown--mega) {
+  position: relative;
+}
+.ncss-nav > .ncss-nav-panel .ncss-nav-dropdown--mega > .ncss-nav-submenu--mega {
+  inset-inline: 0;
+  inset-block-start: calc(100% + var(--ncss-nav-mega-offset, var(--ncss-space-3xs)));
+  inline-size: var(--_ncss-nav-w, auto);
+  min-inline-size: 0;
+  max-inline-size: none;
+  /* Zeile: umbrechende Flex-Reihe statt Grid - die Spalten teilen sich die Breite, egal
+     wie viele es sind (ein auto-fit-Grid ließe neben einer Spalte über die ganze Breite
+     leere Spuren stehen). Kompakt: gestapelt. */
+  --_ncss-nav-fd: var(--ncss-nav-compact) column;
+  display: flex;
+  flex-direction: var(--_ncss-nav-fd, row);
+  --_ncss-nav-ai: var(--ncss-nav-compact) stretch;
+  flex-wrap: wrap;
+  align-items: var(--_ncss-nav-ai, flex-start);
+  gap: var(--_ncss-nav-gap, var(--ncss-space-md) var(--ncss-space-lg));
+  padding: var(--_ncss-nav-pad, var(--ncss-space-md));
+}
+.ncss-nav-dropdown--mega > .ncss-nav-submenu--mega > .ncss-nav-mega-col {
+  --_ncss-nav-cf: var(--ncss-nav-compact) none;
+  flex: var(--_ncss-nav-cf, 1 1 var(--ncss-nav-mega-col, 13rem));
+  min-inline-size: 0;
+}
+.ncss-nav-dropdown--mega > .ncss-nav-submenu--mega > .ncss-nav-mega-intro {
+  flex-basis: 100%;
 }
 /* --- Kompakt-Modus: Menü-Button + Off-Canvas statt Zeile --------------------------------
    Schalter: --ncss-nav-compact (Custom Property, "Space Toggle"). Gesetzt = ein
