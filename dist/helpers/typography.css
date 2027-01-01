@@ -4,6 +4,10 @@
  * soll, ohne semantisch eine Überschrift zu sein).
  */
 
+/* Layer-Reihenfolge zuerst: hält die Priorität unabhängig von der <link>-Reihenfolge, auch wenn diese Datei vor ncss.css geladen wird. */
+@layer wa-native, wa-base, wa-utilities, wa-color-palette, wa-color-variant, wa-theme, wa-theme-dimension, wa-theme-overrides,
+  tokens, reset, base, helpers, components, webawesome-bridge, browser-fixes;
+
 @layer helpers {
 /* Ganze Datei im Layer "helpers" - gilt auch, wenn sie einzeln per <link> oder @import
    ohne layer() geladen wird (schließende Klammer am Dateiende). */
@@ -199,7 +203,10 @@
     -webkit-initial-letter: 3;
     initial-letter: 3;
     font-weight: 700;
-    margin-inline-end: 0.1em;
+    /* rem statt em: "em" bezieht sich bei initial-letter je nach Browser auf die Textgröße
+       (Chrome) oder die große Initiale (Safari) - rem gibt überall denselben Abstand.
+       padding wirkt in Chrome nicht, margin schon. */
+    margin-inline-end: var(--ncss-drop-cap-gap, 0.75rem);
   }
   /* Container-Intelligenz statt fixer Größe: in einem breiten Magazin-Layout darf der
      Drop Cap deutlich größer/dramatischer wirken, in einer schmalen Sidebar/einem Embed

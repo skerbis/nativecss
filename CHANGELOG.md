@@ -4,6 +4,14 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+## [1.7.2] - 2027-01-01
+
+### Behoben
+
+- **Layer-Reihenfolge hing von der `<link>`-Reihenfolge ab.** Wurde eine einzelne Komponenten- oder Helper-Datei (z. B. `components/preferences-fonts.css`) vor `ncss.css` geladen, legte sie den Layer `components` zuerst an – damit stand er ganz unten, und `reset`/`base` gewannen. Folgen: Navigationslisten bekamen den Fließtext-Abstand von `ul` und saßen zu hoch (Kopfleiste, Dropdown-Pfeile, „Mehr“-Menü, Baum-Navigation), Suchfeld-Symbol und schwebende Labels lagen über dem Text. Jede Datei mit eigenem Layer deklariert jetzt zuerst die vollständige Layer-Reihenfolge; die Ladereihenfolge spielt keine Rolle mehr.
+- **Aufklapp-Panels (`.ncss-expand-panels`): die Seite sprang.** Nach einem Klick blieb das angeklickte Panel offen, während ein anderes überfahren wurde – zwei offene Panels, gestapelt wuchs die ganze Gruppe und verschob die Seite. Jetzt gewinnt immer das überfahrene Panel. Gestapelt (unter 36rem) liegt der Abstand zwischen den Panels als durchsichtiger Rand im Panel statt als `gap`: beim langsamen Überfahren gibt es keinen Streifen ohne Hover mehr, in dem alles kurz zurückklappte.
+- **Initiale (`.ncss-drop-cap`) mit mehr Luft zum Text.** Der Abstand war `0.1em` – `em` bezieht sich bei `initial-letter` je nach Browser auf die Textgröße (Chrome, dort kaum sichtbar) oder die Initiale. Jetzt `0.75rem` in allen Browsern, anpassbar über `--ncss-drop-cap-gap`.
+
 ## [1.7.1] - 2026-12-11
 
 ### Behoben

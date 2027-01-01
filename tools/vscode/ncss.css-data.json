@@ -986,6 +986,14 @@
    "syntax": "*"
   },
   {
+   "name": "--ncss-drop-cap-gap",
+   "description": {
+    "kind": "markdown",
+    "value": "NativeCSS-Token / Parameter.\n\n```css\n--ncss-drop-cap-gap: 0.75rem (Fallback in var());\n```\nQuelle: `helpers/typography.css`"
+   },
+   "syntax": "*"
+  },
+  {
    "name": "--ncss-dropdown-min-width",
    "description": {
     "kind": "markdown",

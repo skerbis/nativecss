@@ -28,6 +28,10 @@
  * gestapelten Zustand, Default 4.5rem / 16rem). Stapelt unter 36rem Containerbreite.
  */
 
+/* Layer-Reihenfolge zuerst: hält die Priorität unabhängig von der <link>-Reihenfolge, auch wenn diese Datei vor ncss.css geladen wird. */
+@layer wa-native, wa-base, wa-utilities, wa-color-palette, wa-color-variant, wa-theme, wa-theme-dimension, wa-theme-overrides,
+  tokens, reset, base, helpers, components, webawesome-bridge, browser-fixes;
+
 @layer components {
 /* Ganze Datei im Layer "components" - gilt auch, wenn sie einzeln per <link> oder @import
    ohne layer() geladen wird (schließende Klammer am Dateiende). */
@@ -172,8 +176,10 @@
       scale: 1;
     }
   }
-  /* Wird ein anderes Panel überfahren, klappt das aktive zu */
-  .ncss-expand-panels:has(.ncss-expand-panel:hover) .ncss-expand-panel:not(:hover):not(:focus-within) {
+  /* Wird ein anderes Panel überfahren, klappt das aktive zu - auch ein fokussiertes
+     (z.B. nach einem Klick): sonst wären zwei Panels offen und die Gruppe änderte ihre
+     Größe, gestapelt verschob sich die ganze Seite. */
+  .ncss-expand-panels:has(.ncss-expand-panel:hover) .ncss-expand-panel:not(:hover) {
     --ncss-expand-panel-grow: 1;
 
     & .ncss-expand-panel-body {
@@ -190,13 +196,28 @@
 
 /* -- ncss container-query: expand-panels gestapelt (36rem) -- */
 @container ncss-expand (width < 36rem) {
+  /* Abstand als durchsichtiger Rand statt gap: so gehört er zum Panel darüber und fängt
+     den Hover mit. Mit gap lag zwischen zwei Panels ein Streifen ohne Hover - beim
+     langsamen Überfahren sprang das aktive Panel dort kurz auf und alles zappelte. */
+  .ncss-expand-panels {
+    row-gap: 0;
+  }
   .ncss-expand-panel {
     flex: 1 1 100%;
     height: var(--ncss-expand-collapsed);
   }
+  .ncss-expand-panel:not(:last-child) {
+    height: calc(var(--ncss-expand-collapsed) + var(--ncss-space-2xs));
+    border-block-end: var(--ncss-space-2xs) solid transparent;
+    background-clip: padding-box;
+  }
   .ncss-expand-panel:is(:focus-visible, :focus-within),
   .ncss-expand-panels:not(:has(.ncss-expand-panel:is(:focus-visible, :focus-within))) .ncss-expand-panel:is(.ncss-expand-panel--active, [aria-current]:not([aria-current="false"])) {
     height: var(--ncss-expand-expanded);
+  }
+  .ncss-expand-panel:not(:last-child):is(:focus-visible, :focus-within),
+  .ncss-expand-panels:not(:has(.ncss-expand-panel:is(:focus-visible, :focus-within))) .ncss-expand-panel:not(:last-child):is(.ncss-expand-panel--active, [aria-current]:not([aria-current="false"])) {
+    height: calc(var(--ncss-expand-expanded) + var(--ncss-space-2xs));
   }
 }
 @container ncss-expand (width < 36rem) {
@@ -204,8 +225,14 @@
     .ncss-expand-panel:hover {
       height: var(--ncss-expand-expanded);
     }
-    .ncss-expand-panels:has(.ncss-expand-panel:hover) .ncss-expand-panel:not(:hover):not(:focus-within) {
+    .ncss-expand-panel:not(:last-child):hover {
+      height: calc(var(--ncss-expand-expanded) + var(--ncss-space-2xs));
+    }
+    .ncss-expand-panels:has(.ncss-expand-panel:hover) .ncss-expand-panel:not(:hover) {
       height: var(--ncss-expand-collapsed);
+    }
+    .ncss-expand-panels:has(.ncss-expand-panel:hover) .ncss-expand-panel:not(:last-child):not(:hover) {
+      height: calc(var(--ncss-expand-collapsed) + var(--ncss-space-2xs));
     }
   }
 }

@@ -41,6 +41,10 @@
  * Optional js/scroll-horizontal.js.
  */
 
+/* Layer-Reihenfolge zuerst: hält die Priorität unabhängig von der <link>-Reihenfolge, auch wenn diese Datei vor ncss.css geladen wird. */
+@layer wa-native, wa-base, wa-utilities, wa-color-palette, wa-color-variant, wa-theme, wa-theme-dimension, wa-theme-overrides,
+  tokens, reset, base, helpers, components, webawesome-bridge, browser-fixes;
+
 @layer components {
 /* Ganze Datei im Layer "components" - gilt auch, wenn sie einzeln per <link> oder @import
    ohne layer() geladen wird (schließende Klammer am Dateiende). */
