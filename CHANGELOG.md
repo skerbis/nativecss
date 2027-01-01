@@ -4,6 +4,12 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+## [1.7.3] - 2027-01-01
+
+### Behoben
+
+- **Aufklapp-Panels: in Safari waren zwei Panels offen.** Seit 1.7.2 war die Regel, die beim Überfahren die anderen Panels zuklappt, schwächer als die Regel für das aktive Panel (`--active` / `aria-current`). In Chrome fiel das nicht auf, weil ein angeklickter Button dort den Fokus bekommt; in Safari blieb das aktive Panel neben dem überfahrenen offen. Jetzt ist in allen Browsern immer genau ein Panel offen.
+
 ## [1.7.2] - 2027-01-01
 
 ### Behoben

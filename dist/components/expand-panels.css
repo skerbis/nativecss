@@ -178,8 +178,10 @@
   }
   /* Wird ein anderes Panel überfahren, klappt das aktive zu - auch ein fokussiertes
      (z.B. nach einem Klick): sonst wären zwei Panels offen und die Gruppe änderte ihre
-     Größe, gestapelt verschob sich die ganze Seite. */
-  .ncss-expand-panels:has(.ncss-expand-panel:hover) .ncss-expand-panel:not(:hover) {
+     Größe, gestapelt verschob sich die ganze Seite. Die doppelte Klasse hält die
+     Spezifität auf Höhe der Regel für das aktive Panel ([aria-current]:not(...)), sonst
+     bliebe es in Safari offen (dort bekommt ein angeklickter Button keinen Fokus). */
+  .ncss-expand-panels:has(.ncss-expand-panel:hover) .ncss-expand-panel.ncss-expand-panel:not(:hover) {
     --ncss-expand-panel-grow: 1;
 
     & .ncss-expand-panel-body {
@@ -228,10 +230,10 @@
     .ncss-expand-panel:not(:last-child):hover {
       height: calc(var(--ncss-expand-expanded) + var(--ncss-space-2xs));
     }
-    .ncss-expand-panels:has(.ncss-expand-panel:hover) .ncss-expand-panel:not(:hover) {
+    .ncss-expand-panels:has(.ncss-expand-panel:hover) .ncss-expand-panel.ncss-expand-panel:not(:hover) {
       height: var(--ncss-expand-collapsed);
     }
-    .ncss-expand-panels:has(.ncss-expand-panel:hover) .ncss-expand-panel:not(:last-child):not(:hover) {
+    .ncss-expand-panels:has(.ncss-expand-panel:hover) .ncss-expand-panel.ncss-expand-panel:not(:last-child):not(:hover) {
       height: calc(var(--ncss-expand-collapsed) + var(--ncss-space-2xs));
     }
   }
