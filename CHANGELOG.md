@@ -4,6 +4,12 @@ Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versio
 
 ## [Unreleased]
 
+## [1.8.0] - 2027-01-01
+
+### Neu
+
+- **`js/expand-panels.js` (optional): Aufklapp-Panels per Tipp auf iPhone und iPad.** Safari (macOS und iOS) gibt einem angeklickten oder angetippten `<button>` keinen Fokus; ohne `:hover` ließ sich ein Button-Panel auf Touch-Geräten deshalb gar nicht öffnen. Das Script fokussiert das Panel beim Klick selbst, danach greift das CSS wie in den anderen Browsern. Hat der Browser schon fokussiert, tut es nichts. Einmal pro Seite einbinden, gilt auch für nachgeladene Panels.
+
 ## [1.7.3] - 2027-01-01
 
 ### Behoben

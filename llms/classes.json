@@ -1049,7 +1049,8 @@
   "js/events.js"
  ],
  "ncss-expand-panel": [
-  "components/expand-panels.css"
+  "components/expand-panels.css",
+  "js/expand-panels.js"
  ],
  "ncss-expand-panel--active": [
   "components/expand-panels.css"

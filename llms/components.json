@@ -1725,6 +1725,13 @@
    "events": [],
    "api": []
   },
+  "js/expand-panels.js": {
+   "description": "Aufklapp-Panels: Tipp/Klick in Safari (optional, zu components/expand-panels.css)",
+   "elements": [],
+   "dataAttributes": [],
+   "events": [],
+   "api": []
+  },
   "js/filter.js": {
    "description": "<ncss-filter>: optionale Erweiterung für components/filter.css. Light-DOM- Custom-Element ohne Shadow Root - das Filtern selbst erledigt weiterhin CSS (:has()), das Script ergänzt nur: 1",
    "elements": [

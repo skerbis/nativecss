@@ -1448,6 +1448,8 @@ nichts überfahren/fokussiert ist): .ncss-expand-panel--active oder aria-current
 
 Touch: kein :hover - ein Tap fokussiert/aktiviert den Link ohnehin; für eine reine
 Galerie ohne Ziel-URL <button>-Panels nehmen, :focus-within klappt sie dann per Tap auf.
+Safari (macOS/iOS) fokussiert einen angetippten <button> aber nicht - dafür js/expand-
+panels.js einbinden (optional, fokussiert das Panel beim Klick/Tipp selbst).
 
 Abhängigkeiten (Cherry-Picking): nur tokens.css/colors.css (+ reset/base).
 
@@ -4563,6 +4565,18 @@ data-window-months: wie viele Monate voraus eine unbegrenzte ICS-RRULE (ohne COU
 Reine Vanilla-JS-Erweiterung, kein Framework, kein Build-Schritt - Rendering nutzt
 ausschließlich bereits vorhandene ncss-Komponenten (.ncss-card, .ncss-modal,
 .ncss-badge) statt eigener Parallel-Optik.
+```
+
+### `js/expand-panels.js`
+
+```text
+ncss - Aufklapp-Panels: Tipp/Klick in Safari (optional, zu components/expand-panels.css).
+Die Panels klappen per :hover und :focus-within auf. Safari (macOS und iOS) gibt einem
+angeklickten oder angetippten <button> aber keinen Fokus - auf iPhone/iPad ließ sich ein
+Panel deshalb gar nicht öffnen (dort gibt es auch kein :hover). Dieses Script fokussiert
+das Panel beim Klick selbst, danach greift das CSS wie in den anderen Browsern. Hat der
+Browser schon fokussiert (Chrome, Firefox), tut es nichts. Einmal pro Seite einbinden,
+gilt für alle .ncss-expand-panel, auch nachgeladene (Event-Delegation).
 ```
 
 ### `js/filter.js`

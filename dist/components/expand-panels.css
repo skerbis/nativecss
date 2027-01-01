@@ -20,6 +20,8 @@
  *
  * Touch: kein :hover - ein Tap fokussiert/aktiviert den Link ohnehin; für eine reine
  * Galerie ohne Ziel-URL <button>-Panels nehmen, :focus-within klappt sie dann per Tap auf.
+ * Safari (macOS/iOS) fokussiert einen angetippten <button> aber nicht - dafür js/expand-
+ * panels.js einbinden (optional, fokussiert das Panel beim Klick/Tipp selbst).
  *
  * Abhängigkeiten (Cherry-Picking): nur tokens.css/colors.css (+ reset/base).
  *

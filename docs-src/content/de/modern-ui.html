@@ -14,7 +14,7 @@
         <tr><td>Bento-Raster</td><td><code>helpers/layout.css</code></td><td>-</td><td>vollständig</td></tr>
         <tr><td>Spotlight</td><td><code>components/spotlight.css</code></td><td><code>js/spotlight.js</code> (Attribut)</td><td>Licht mittig bei Hover/Fokus</td></tr>
         <tr><td>Vorher/Nachher</td><td><code>components/compare.css</code></td><td><code>js/compare.js</code> - <code>&lt;ncss-compare&gt;</code></td><td>statischer 50/50-Vergleich</td></tr>
-        <tr><td>Aufklapp-Panels</td><td><code>components/expand-panels.css</code></td><td>-</td><td>vollständig</td></tr>
+        <tr><td>Aufklapp-Panels</td><td><code>components/expand-panels.css</code></td><td><code>js/expand-panels.js</code> (optional, Tippen in Safari)</td><td>vollständig</td></tr>
         <tr><td>Befehlspalette</td><td><code>components/command-palette.css</code></td><td><code>js/command-palette.js</code> - <code>&lt;ncss-command-palette&gt;</code></td><td>Dialog mit normaler Link-/Button-Liste</td></tr>
         <tr><td>Hovercards</td><td><code>components/hovercard.css</code></td><td><code>js/hovercard.js</code> - <code>&lt;ncss-hovercard&gt;</code></td><td>nativ per <code>interestfor</code> (Chromium), sonst nur der Link</td></tr>
         <tr><td>Benachrichtigungen</td><td><code>components/notification.css</code></td><td><code>js/notification.js</code> - <code>&lt;ncss-toast-region&gt;</code> + <code>ncss.notify()</code></td><td>Markup-Meldungen bleiben stehen</td></tr>
@@ -63,7 +63,7 @@
 
 <section class="ncss-stack" id="panels">
   <h2 class="demo-section-title">Aufklapp-Panels</h2>
-  <p>Reines CSS: das überfahrene oder fokussierte Panel wächst (<code>flex-grow</code>), sonst das aktive (<code>.ncss-expand-panel--active</code> oder <code>aria-current</code>). Unter 36rem Containerbreite stapeln sich die Panels und wachsen in der Höhe. Panels sind Links oder Buttons - per Tab erreichbar.</p>
+  <p>Reines CSS: das überfahrene oder fokussierte Panel wächst (<code>flex-grow</code>), sonst das aktive (<code>.ncss-expand-panel--active</code> oder <code>aria-current</code>). Unter 36rem Containerbreite stapeln sich die Panels und wachsen in der Höhe. Panels sind Links oder Buttons - per Tab erreichbar. Safari fokussiert einen angetippten Button nicht; damit Button-Panels auf iPhone und iPad per Tipp aufklappen, <code>js/expand-panels.js</code> einbinden.</p>
   <pre><code class="language-html">&lt;div class="ncss-expand-panels"&gt;
   &lt;a class="ncss-expand-panel ncss-expand-panel--active" href="/alpen"&gt;
     &lt;span class="ncss-expand-panel-media"&gt;&lt;img src="alpen.jpg" alt=""&gt;&lt;/span&gt;
