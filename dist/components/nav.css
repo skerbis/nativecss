@@ -651,6 +651,28 @@
 .ncss-nav-mega-col .ncss-nav-branch-list li + li {
   margin-block-start: var(--_ncss-nav-li, 0);
 }
+/* Zeile: lange Spalten fließen in Unterspalten (je --ncss-nav-mega-sub, Standard 11rem),
+   statt das Panel in die Höhe zu ziehen - so passen auch 20 Einträge ohne Kürzen.
+   Kompakt: eine Spalte wie jede Menüliste. */
+.ncss-nav-dropdown--mega .ncss-nav-mega-col > details > .ncss-nav-branch-list,
+.ncss-nav-dropdown--mega .ncss-nav-mega-col > .ncss-nav-branch-list {
+  --_ncss-nav-cw: var(--ncss-nav-compact) auto;
+  column-width: var(--_ncss-nav-cw, var(--ncss-nav-mega-sub, 11rem));
+  column-gap: var(--ncss-space-md);
+}
+.ncss-nav-dropdown--mega .ncss-nav-mega-col > details > .ncss-nav-branch-list > li,
+.ncss-nav-dropdown--mega .ncss-nav-mega-col > .ncss-nav-branch-list > li {
+  break-inside: avoid;
+}
+.ncss-nav-dropdown--mega .ncss-nav-mega-col > details > .ncss-nav-branch-list > li + li,
+.ncss-nav-dropdown--mega .ncss-nav-mega-col > .ncss-nav-branch-list > li + li {
+  --_ncss-nav-lm: var(--ncss-nav-compact) var(--_ncss-nav-li, 0);
+  margin-block-start: var(--_ncss-nav-lm, 0);
+}
+.ncss-nav-dropdown--mega .ncss-nav-mega-more {
+  column-span: all;
+  margin-block-start: var(--ncss-space-2xs);
+}
 /* Spalte über die ganze Breite (z.B. nur "Übersicht", wenn es keine Seiten ohne
    Unterseiten gibt). */
 .ncss-nav-mega-intro {

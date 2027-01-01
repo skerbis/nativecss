@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an NativeCSS. Versionierung nach [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.9.1] - 2027-01-02
+
+### Behoben
+
+- **Mega-Menü: lange Spalten.** In der Zeile fließen die Einträge einer Spalte in Unterspalten (`--ncss-nav-mega-sub`, Standard 11rem) statt das Panel lang zu ziehen – 20 Einträge passen so ohne Kürzen. `.ncss-nav-mega-more` steht über die ganze Spaltenbreite darunter. Kompakt (Off-Canvas) bleibt es eine Liste.
+
 ## [1.9.0] - 2027-01-01
 
 ### Neu
